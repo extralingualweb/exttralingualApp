@@ -1,0 +1,557 @@
+/************************************
+ * GENERAL PAGE STYLES
+ ************************************/
+.content-bg {
+  --background: linear-gradient(180deg, #fdf6ff, #fffafc);
+  font-family: 'Poppins', sans-serif;
+  padding-bottom: 70px;
+}
+
+ion-toolbar {
+  --min-height: 80px !important;
+}
+
+.header-toolbar {
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  display: block;
+  margin: auto;
+  width: 120px;
+  height: auto;
+}
+
+/************************************
+ * LANGUAGE HEADER SECTION
+ ************************************/
+.language-header {
+  text-align: center;
+  /* keep gradient but ensure it ends with the requested main colour */
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #920F6C 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 30px 15px;
+  margin: 20px 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.language-avatar {
+  background: rgba(255, 255, 255, 0.2);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.language-icon {
+  font-size: 2.4em;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.language-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin: 10px 0 5px;
+}
+
+.language-subtitle {
+  font-size: 1em;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/************************************
+ * PROGRESS STATS
+ ************************************/
+.progress-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+/************************************
+ * CATEGORY CARDS VIEW
+ ************************************/
+.categories-section {
+  padding: 15px;
+}
+
+/* section title now uses main accent */
+.section-title {
+  color: #920F6C;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.3em;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.category-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  background: linear-gradient(135deg, #fff8fb, #fef4ff);
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: scale(1.03);
+}
+
+/* you can keep category-icon as-is, or change to the accent if preferred */
+.category-icon {
+  font-size: 2.4em;
+  color: #920F6C;
+  margin-top: 15px;
+}
+
+/************************************
+ * PHRASES SECTION - FULL SCREEN MODE
+ ************************************/
+.phrases-section {
+  background: #ffffff;
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  --course-header-height: 120px;
+}
+
+/* course-header gradient end changed to main accent */
+.course-header {
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #920F6C 100%);
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-height: var(--course-header-height);
+}
+
+.back-button {
+  --color: white;
+  position: absolute;
+  left: 0;
+  top: 65%;
+  transform: translateY(-50%);
+  z-index: 1002;
+}
+
+.course-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  color: white;
+}
+
+.course-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-size: 0.9em;
+}
+
+/************************************
+ * PHRASES TABLE - FLEXBOX APPROACH
+ ************************************/
+.phrases-table {
+  width: 100%;
+  background: transparent;
+  padding: 0 10px;
+}
+
+/* Table body */
+.table-body {
+  width: 100%;
+}
+
+/* Phrase Row - Flexbox for equal columns */
+.phrase-row {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  margin: 8px 0;
+  min-height: 60px;
+  width: 100%;
+}
+
+.phrase-row:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* English Column - Left Side with Audio Icon */
+.english-column {
+  flex: 0 0 50%;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+  text-align: left;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.05em;
+  border-right: 1px solid #f0f0f0;
+  border-radius: 12px 0 0 12px;
+  box-sizing: border-box;
+  min-height: 60px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.english-column:hover {
+  background: rgba(51, 51, 51, 0.05);
+}
+
+.english-text {
+  word-break: break-word;
+}
+
+/* Translated Column - Right Side with Audio Icon */
+/* translated text and audio icon use the requested main colour */
+.translated-column {
+  flex: 0 0 50%;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  color: #920F6C;            /* MAIN ACCENT */
+  font-weight: 600;
+  font-size: 1.05em;
+  transition: all 0.2s ease;
+  border-radius: 0 12px 12px 0;
+  box-sizing: border-box;
+  min-height: 60px;
+}
+
+/* Hover uses translucent background derived from main accent to keep hover visible */
+.translated-column:hover {
+  color: #920F6C;
+  background: rgba(146, 15, 108, 0.06); /* subtle accent background on hover */
+}
+
+/* Audio Icon - Common for both columns */
+.audio-icon {
+  margin-right: 10px;
+  font-size: 1.4em;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* English audio icon - dark colour */
+.english-column .audio-icon {
+  color: #333;
+}
+
+.english-column:hover .audio-icon {
+  color: #555;
+}
+
+/* Translation audio icon - now uses main accent */
+.translated-column .audio-icon {
+  color: #920F6C;
+}
+
+/* Keep hover icon colour consistent with translated text */
+.translated-column:hover .audio-icon {
+  color: #920F6C;
+}
+
+/* Playing state for audio icons - use main accent so playing state is consistent */
+.english-column .audio-icon[name="pause-circle"],
+.translated-column .audio-icon[name="pause-circle"] {
+  color: #920F6C;
+}
+
+/************************************
+ * EMPTY STATE
+ ************************************/
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
+}
+
+.empty-state ion-icon {
+  font-size: 3em;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-size: 1.1em;
+  margin: 0;
+}
+
+/************************************
+ * LOADING & ERROR STATES
+ ************************************/
+.loading-container,
+.error-container {
+  text-align: center;
+  margin-top: 25%;
+  padding: 20px;
+}
+
+.loading-container ion-spinner {
+  color: #920F6C;
+}
+
+.error-container p {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/************************************
+ * ANIMATIONS
+ ************************************/
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/************************************
+ * RESPONSIVE DESIGN
+ ************************************/
+@media (max-width: 767px) {
+  .language-header {
+    padding: 20px 10px;
+    margin: 15px 10px;
+  }
+  
+  .language-title {
+    font-size: 1.5em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  
+  .phrases-table {
+    padding: 0 8px;
+  }
+  
+  .phrase-row {
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    min-height: 50px;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 16px 12px;
+    font-size: 1em;
+    line-height: 1.4;
+    min-height: 50px;
+  }
+  
+  .english-column {
+    border-radius: 10px 0 0 10px;
+  }
+  
+  .translated-column {
+    border-radius: 0 10px 10px 0;
+  }
+  
+  .audio-icon {
+    margin-right: 8px;
+    font-size: 1.3em;
+  }
+  
+  .course-header {
+    padding: 15px 10px;
+    min-height: auto; 
+  }
+  
+  .course-title {
+    font-size: 1.2em;
+  }
+  
+  .back-button {
+    font-size: 0.9em;
+  }
+  
+  .progress-stats {
+    gap: 15px;
+  }
+  
+  .stat-number {
+    font-size: 1.3em;
+  }
+
+  .heading-content {
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 0.95em;
+  }
+  
+  .heading-row {
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-header {
+    margin: 10px 8px;
+    padding: 15px 8px;
+  }
+  
+  .language-title {
+    font-size: 1.3em;
+  }
+  
+  .language-subtitle {
+    font-size: 0.9em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 14px 10px;
+    font-size: 0.95em;
+  }
+  
+  .phrases-table {
+    padding: 0 6px;
+  }
+  
+  .heading-row {
+    padding: 12px 10px;
+  }
+  
+  .heading-content {
+    font-size: 0.9em;
+  }
+  
+  .audio-icon {
+    margin-right: 6px;
+    font-size: 1.2em;
+  }
+}
+
+@media (max-width: 360px) {
+  .progress-stats {
+    gap: 10px;
+  }
+  
+  .stat-number {
+    font-size: 1.2em;
+  }
+  
+  .stat-label {
+    font-size: 0.8em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 12px 8px;
+    font-size: 0.9em;
+    min-height: 45px;
+  }
+  
+  .phrases-table {
+    padding: 0 4px;
+  }
+  
+  .phrase-row {
+    min-height: 45px;
+  }
+  
+  .audio-icon {
+    margin-right: 5px;
+    font-size: 1.1em;
+  }
+  
+  .heading-row {
+    padding: 10px 8px;
+  }
+  
+  .heading-content {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 320px) {
+  .english-column,
+  .translated-column {
+    padding: 10px 6px;
+    font-size: 0.85em;
+    min-height: 40px;
+  }
+  
+  .audio-icon {
+    margin-right: 4px;
+    font-size: 1em;
+  }
+  
+  .phrase-row {
+    min-height: 40px;
+  }
+  
+  .heading-row {
+    padding: 8px 6px;
+  }
+  
+  .heading-content {
+    font-size: 0.8em;
+  }
+  
+  .heading-icon {
+    font-size: 0.9em;
+    margin-right: 4px;
+  }
+}
+
+/* Ensure columns stay equal on all screens */
+.english-column,
+.translated-column {
+  flex: 0 0 50% !important;
+  min-width: 50% !important;
+  max-width: 50% !important;
+}

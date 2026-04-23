@@ -13,8 +13,10 @@ import { WolofAudioBeginnerPage } from './wolof-audio-beginner.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    WolofAudioBeginnerPageRoutingModule
+    WolofAudioBeginnerPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [WolofAudioBeginnerPage]
 })
-export class WolofAudioBeginnerPageModule {}
+export class WolofAudioBeginnerPageModule {} 
+import { TranslateModule } from '@ngx-translate/core';

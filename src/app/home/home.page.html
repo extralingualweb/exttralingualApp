@@ -1,14 +1,13 @@
 <ion-header>
   <ion-toolbar class="header-toolbar">
     <ion-buttons slot="start">
-    <ion-icon
-      name="person-circle"
-      class="profile-icon"
-      color="dark"
-      (click)="goToProfile()"
-    ></ion-icon>
-  </ion-buttons>
-
+      <ion-icon
+        name="person-circle"
+        class="profile-icon"
+        color="dark"
+        (click)="goToProfile()"
+      ></ion-icon>
+    </ion-buttons>
 
     <ion-title>
       <img class="image" src="assets/logo.png" alt="Logo" width="100" height="60" />
@@ -18,45 +17,56 @@
 
 <ion-content class="home-bg">
   <div class="container">
-    <h1 class="center">🌟 Choose a Language! 🌟</h1>
+    <h1 class="center">{{ 'CHOOSE_LANGUAGE' | translate }}</h1>
 
     <div class="grid">
       <div tappable routerLink="/bassa-categories" class="subject bassa">
-        <label class="lbl">Bassa</label>
+        <label class="lbl">{{ 'BASSA' | translate }}</label>
       </div>
 
       <div tappable routerLink="/duala-categories" class="subject duala">
-        <label class="lbl">Duala</label>
+        <label class="lbl">{{ 'DUALA' | translate }}</label>
       </div>
 
       <div tappable routerLink="/fre-categories" class="subject french">
-        <label class="lbl">French</label>
+        <label class="lbl">{{ 'FRENCH' | translate }}</label>
       </div>
 
       <div tappable routerLink="/por-categories" class="subject portuguese">
-        <label class="lbl">Portuguese</label>
+        <label class="lbl">{{ 'PORTUGUESE' | translate }}</label>
       </div>
 
       <div tappable routerLink="/hausa-categories" class="subject hausa">
-        <label class="lbl">Hausa</label>
+        <label class="lbl">{{ 'HAUSA' | translate }}</label>
       </div>
 
-      <div tappable routerLink="/spanish-categories" class="subject spanish">
-        <label class="lbl">Spanish</label>
+      <div tappable routerLink="/isizulu-categories" class="subject zulu">
+        <label class="lbl">{{ 'ISIZULU' | translate }}</label>
+      </div>
+
+      <div tappable routerLink="/lingala-categories" class="subject lingala">
+        <label class="lbl">{{ 'LINGALA' | translate }}</label>
+      </div>
+
+      <div tappable routerLink="/setswana-categories" class="subject spanish">
+        <label class="lbl">{{ 'SETSWANA' | translate }}</label>
       </div>
 
       <div tappable routerLink="/swa-categories" class="subject swahili">
-        <label class="lbl">Swahili</label>
+        <label class="lbl">{{ 'SWAHILI' | translate }}</label>
       </div>
 
       <div tappable routerLink="/wolof-categories" class="subject wolof">
-        <label class="lbl">Wolof</label>
+        <label class="lbl">{{ 'WOLOF' | translate }}</label>
       </div>
 
       <div tappable routerLink="/yoruba-categories" class="subject yoruba">
-        <label class="lbl">Yoruba</label>
+        <label class="lbl">{{ 'YORUBA' | translate }}</label>
       </div>
 
+      <div tappable routerLink="/twi-categories" class="subject twi">
+        <label class="lbl">{{ 'TWI' | translate }}</label>
+      </div>
     </div>
   </div>
 </ion-content>

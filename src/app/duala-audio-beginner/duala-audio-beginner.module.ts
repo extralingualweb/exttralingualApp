@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { DualaAudioBeginnerPageRoutingModule } from './duala-audio-beginner-routing.module';
 
 import { DualaAudioBeginnerPage } from './duala-audio-beginner.page';
+import { TranslateModule } from '@ngx-translate/core';
 
-@NgModule({
+@NgModule({ 
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    DualaAudioBeginnerPageRoutingModule
-  ],
+    DualaAudioBeginnerPageRoutingModule,
+    TranslateModule.forChild()
+  ], 
   declarations: [DualaAudioBeginnerPage]
 })
 export class DualaAudioBeginnerPageModule {}

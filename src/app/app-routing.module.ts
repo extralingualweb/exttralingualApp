@@ -21,32 +21,12 @@ const routes: Routes = [
     loadChildren: () => import('./track/track.module').then( m => m.TrackPageModule)
   },
   {
-    path: 'english',
-    loadChildren: () => import('./english/english.module').then( m => m.EnglishPageModule)
-  },
-  {
-    path: 'english-score',
-    loadChildren: () => import('./english-score/english-score.module').then( m => m.EnglishScorePageModule)
-  },
-  {
-    path: 'english-tests',
-    loadChildren: () => import('./english-tests/english-tests.module').then( m => m.EnglishTestsPageModule)
-  },
-  {
-    path: 'english-test1',
-    loadChildren: () => import('./english-test1/english-test1.module').then( m => m.EnglishTest1PageModule)
-  },
-  {
     path: 'french',
     loadChildren: () => import('./french/french.module').then( m => m.FrenchPageModule)
   },
   {
     path: 'portuguese',
     loadChildren: () => import('./portuguese/portuguese.module').then( m => m.PortuguesePageModule)
-  },
-  {
-    path: 'eng-categories',
-    loadChildren: () => import('./eng-categories/eng-categories.module').then( m => m.EngCategoriesPageModule)
   },
   {
     path: 'fre-categories',
@@ -57,100 +37,12 @@ const routes: Routes = [
     loadChildren: () => import('./por-categories/por-categories.module').then( m => m.PorCategoriesPageModule)
   },
   {
-    path: 'eng-begin-unit11',
-    loadChildren: () => import('./eng-begin-unit11/eng-begin-unit11.module').then( m => m.EngBeginUnit11PageModule)
-  },
-  {
-    path: 'eng-begin-unit12',
-    loadChildren: () => import('./eng-begin-unit12/eng-begin-unit12.module').then( m => m.EngBeginUnit12PageModule)
-  },
-  {
-    path: 'eng-begin-unit13',
-    loadChildren: () => import('./eng-begin-unit13/eng-begin-unit13.module').then( m => m.EngBeginUnit13PageModule)
-  },
-  {
-    path: 'eng-begin-unit14',
-    loadChildren: () => import('./eng-begin-unit14/eng-begin-unit14.module').then( m => m.EngBeginUnit14PageModule)
-  },
-  {
-    path: 'eng-begin-unit15',
-    loadChildren: () => import('./eng-begin-unit15/eng-begin-unit15.module').then( m => m.EngBeginUnit15PageModule)
-  },
-  {
-    path: 'eng-begin-unit16',
-    loadChildren: () => import('./eng-begin-unit16/eng-begin-unit16.module').then( m => m.EngBeginUnit16PageModule)
-  },
-  {
-    path: 'eng-begin-unit17',
-    loadChildren: () => import('./eng-begin-unit17/eng-begin-unit17.module').then( m => m.EngBeginUnit17PageModule)
-  },
-  {
-    path: 'eng-begin-unit18',
-    loadChildren: () => import('./eng-begin-unit18/eng-begin-unit18.module').then( m => m.EngBeginUnit18PageModule)
-  },
-  {
-    path: 'eng-begin-unit19',
-    loadChildren: () => import('./eng-begin-unit19/eng-begin-unit19.module').then( m => m.EngBeginUnit19PageModule)
-  },
-  {
-    path: 'eng-begin-unit20',
-    loadChildren: () => import('./eng-begin-unit20/eng-begin-unit20.module').then( m => m.EngBeginUnit20PageModule)
-  },
-  {
-    path: 'eng-begin-unit21',
-    loadChildren: () => import('./eng-begin-unit21/eng-begin-unit21.module').then( m => m.EngBeginUnit21PageModule)
-  },
-  {
-    path: 'eng-begin-unit22',
-    loadChildren: () => import('./eng-begin-unit22/eng-begin-unit22.module').then( m => m.EngBeginUnit22PageModule)
-  },
-  {
-    path: 'eng-begin-unit23',
-    loadChildren: () => import('./eng-begin-unit23/eng-begin-unit23.module').then( m => m.EngBeginUnit23PageModule)
-  },
-  {
-    path: 'eng-begin-unit24',
-    loadChildren: () => import('./eng-begin-unit24/eng-begin-unit24.module').then( m => m.EngBeginUnit24PageModule)
-  },
-  {
-    path: 'eng-begin-unit25',
-    loadChildren: () => import('./eng-begin-unit25/eng-begin-unit25.module').then( m => m.EngBeginUnit25PageModule)
-  },
-  {
-    path: 'eng-begin-unit26',
-    loadChildren: () => import('./eng-begin-unit26/eng-begin-unit26.module').then( m => m.EngBeginUnit26PageModule)
-  },
-  {
-    path: 'eng-begin-unit27',
-    loadChildren: () => import('./eng-begin-unit27/eng-begin-unit27.module').then( m => m.EngBeginUnit27PageModule)
-  },
-  {
-    path: 'eng-begin-unit28',
-    loadChildren: () => import('./eng-begin-unit28/eng-begin-unit28.module').then( m => m.EngBeginUnit28PageModule)
-  },
-  {
-    path: 'eng-begin-unit29',
-    loadChildren: () => import('./eng-begin-unit29/eng-begin-unit29.module').then( m => m.EngBeginUnit29PageModule)
-  },
-  {
-    path: 'eng-begin-unit30',
-    loadChildren: () => import('./eng-begin-unit30/eng-begin-unit30.module').then( m => m.EngBeginUnit30PageModule)
-  },
-  {
-    path: 'english-audio-list',
-    loadChildren: () => import('./english-audio-list/english-audio-list.module').then( m => m.EnglishAudioListPageModule)
-  },
-  {
     path: 'french-audio-list',
     loadChildren: () => import('./french-audio-list/french-audio-list.module').then( m => m.FrenchAudioListPageModule)
   },
   {
     path: 'portuguese-audio-list',
     loadChildren: () => import('./portuguese-audio-list/portuguese-audio-list.module').then( m => m.PortugueseAudioListPageModule)
-  },
-  {
-    path: 'eng-learn',
-    loadChildren: () => import('./eng-learn/eng-learn.module').then( m => m.EngLearnPageModule)
   },
   {
     path: 'por-learn',
@@ -161,40 +53,12 @@ const routes: Routes = [
     loadChildren: () => import('./fre-learn/fre-learn.module').then( m => m.FreLearnPageModule)
   },
   {
-    path: 'eng-images',
-    loadChildren: () => import('./eng-images/eng-images.module').then( m => m.EngImagesPageModule)
-  },
-  {
     path: 'por-images',
     loadChildren: () => import('./por-images/por-images.module').then( m => m.PorImagesPageModule)
   },
   {
     path: 'fre-images',
     loadChildren: () => import('./fre-images/fre-images.module').then( m => m.FreImagesPageModule)
-  },
-  {
-    path: 'eng-del1',
-    loadChildren: () => import('./eng-del1/eng-del1.module').then( m => m.EngDel1PageModule)
-  },
-  {
-    path: 'eng-del2',
-    loadChildren: () => import('./eng-del2/eng-del2.module').then( m => m.EngDel2PageModule)
-  },
-  {
-    path: 'eng-del3',
-    loadChildren: () => import('./eng-del3/eng-del3.module').then( m => m.EngDel3PageModule)
-  },
-  {
-    path: 'eng-del4',
-    loadChildren: () => import('./eng-del4/eng-del4.module').then( m => m.EngDel4PageModule)
-  },
-  {
-    path: 'eng-del5',
-    loadChildren: () => import('./eng-del5/eng-del5.module').then( m => m.EngDel5PageModule)
-  },
-  {
-    path: 'eng-restaurants',
-    loadChildren: () => import('./eng-restaurants/eng-restaurants.module').then( m => m.EngRestaurantsPageModule)
   },
   {
     path: 'register',
@@ -327,6 +191,42 @@ const routes: Routes = [
   {
     path: 'wolof-audio-beginner',
     loadChildren: () => import('./wolof-audio-beginner/wolof-audio-beginner.module').then( m => m.WolofAudioBeginnerPageModule)
+  },
+  {
+    path: 'bassa-json-beginner',
+    loadChildren: () => import('./bassa-json-beginner/bassa-json-beginner.module').then( m => m.BassaJsonBeginnerPageModule)
+  },
+  {
+    path: 'setswana-audio-beginner',
+    loadChildren: () => import('./setswana-audio-beginner/setswana-audio-beginner.module').then( m => m.SetswanaAudioBeginnerPageModule)
+  },
+  {
+    path: 'setswana-categories',
+    loadChildren: () => import('./setswana-categories/setswana-categories.module').then( m => m.SetswanaCategoriesPageModule)
+  },
+  {
+    path: 'lingala-categories',
+    loadChildren: () => import('./lingala-categories/lingala-categories.module').then( m => m.LingalaCategoriesPageModule)
+  },
+  {
+    path: 'lingala-audio-beginner',
+    loadChildren: () => import('./lingala-audio-beginner/lingala-audio-beginner.module').then( m => m.LingalaAudioBeginnerPageModule)
+  },
+  {
+    path: 'isizulu-categories',
+    loadChildren: () => import('./isizulu-categories/isizulu-categories.module').then( m => m.IsizuluCategoriesPageModule)
+  },
+  {
+    path: 'isizulu-audio-beginner',
+    loadChildren: () => import('./isizulu-audio-beginner/isizulu-audio-beginner.module').then( m => m.IsizuluAudioBeginnerPageModule)
+  },
+  {
+    path: 'twi-audio-beginner',
+    loadChildren: () => import('./twi-audio-beginner/twi-audio-beginner.module').then( m => m.TwiAudioBeginnerPageModule)
+  },
+  {
+    path: 'twi-categories',
+    loadChildren: () => import('./twi-categories/twi-categories.module').then( m => m.TwiCategoriesPageModule)
   },
 
   

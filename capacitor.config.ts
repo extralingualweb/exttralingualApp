@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.extralingual.extralingual',  // Change this from 'io.ionic.starter'
+  appId: 'com.extralingual.extralingual',  // com.extralingual.extralingual 
   appName: 'Extralingual',
   webDir: 'www',
   server: {
@@ -12,13 +12,13 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 3000,
       launchAutoHide: true,
-      backgroundColor: "#ffffffff",
+      backgroundColor: "#920F6C",
       androidSplashResourceName: "splash",
       androidScaleType: "CENTER_CROP",
-      showSpinner: false,  // Set to your preference
+      showSpinner: true,  
       androidSpinnerStyle: "large",
       iosSpinnerStyle: "small",
-      spinnerColor: "#999999",
+      spinnerColor: "#920F6C",
       splashFullScreen: true,
       splashImmersive: true,
       layoutName: "launch_screen",
@@ -26,7 +26,7 @@ const config: CapacitorConfig = {
     },
     FirebaseAuthentication: {
       skipNativeAuth: false,
-      providers: ["google.com"]  // Add other providers as needed
+      providers: ["google.com"]  
     }
   }
 };

@@ -41,7 +41,7 @@
 
 /* 🎉 Header style */
 .custom-alert .alert-head {
-  color: #ff66ff;
+  color: #920F6C;
   font-size: 1.6em;
   font-weight: bold;
   text-shadow: 1px 1px 2px rgba(255, 102, 255, 0.4);
@@ -57,7 +57,7 @@
 
 /* 💖 OK Button Styling */
 .alert-ok-btn {
-  background-color: #ff66ff !important;
+  background-color: #920F6C !important;
   color: #fff !important;
   border-radius: 12px !important;
   font-weight: bold !important;
@@ -80,5 +80,10 @@
     transform: scale(1);
     opacity: 1;
   }
+}
+
+.toast-purple {
+  --background: #7e3ff2; /* purple */
+  --color: white;        /* text color */
 }
 

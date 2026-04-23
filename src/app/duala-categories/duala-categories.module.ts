@@ -7,14 +7,17 @@ import { IonicModule } from '@ionic/angular';
 import { DualaCategoriesPageRoutingModule } from './duala-categories-routing.module';
 
 import { DualaCategoriesPage } from './duala-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    DualaCategoriesPageRoutingModule
+    DualaCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [DualaCategoriesPage]
 })
 export class DualaCategoriesPageModule {}
+ 

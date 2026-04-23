@@ -8,7 +8,7 @@
         <ion-item class="rounded" lines="none">
           <ion-input 
             type="email" 
-            placeholder="Email"
+            placeholder="{{ 'EMAIL' | translate }}"
             [(ngModel)]="email" 
             name="email"
             required>
@@ -18,7 +18,7 @@
         <ion-item class="rounded" lines="none">
           <ion-input 
             type="password" 
-            placeholder="Password"
+            placeholder="{{ 'PASSWORD' | translate }}"
             [(ngModel)]="password" 
             name="password"
             required>
@@ -28,7 +28,7 @@
         <ion-item class="rounded" lines="none">
           <ion-input 
             type="password" 
-            placeholder="Confirm Password"
+            placeholder="{{ 'CONFIRM_PASSWORD' | translate }}"
             [(ngModel)]="confirmPassword" 
             name="confirmPassword"
             required>
@@ -38,30 +38,32 @@
        
         <ion-row>
           <ion-col>
-            <ion-button class="register-btn" type="submit" color="danger" expand="block">Create Account</ion-button>
+            <ion-button class="register-btn" type="submit" class="register-btn" expand="block">
+              {{ 'CREATE_ACCOUNT' | translate }}
+            </ion-button>
           </ion-col>
         </ion-row>
       </form>
 
       <!-- Divider -->
-      <div class="divider">
-        <span>OR</span>
-      </div>
+      <!-- <div class="divider">
+        <span>{{ 'OR' | translate }}</span>
+      </div> -->
 
       <!-- Google Register Button -->
-      <ion-button 
+      <!-- <ion-button 
         (click)="registerWithGoogle()" 
         color="light" 
         expand="block"
         class="google-btn">
         <ion-icon slot="start" name="logo-google" color="danger"></ion-icon>
-        Sign up with Google
-      </ion-button>
+        {{ 'SIGN_UP_GOOGLE' | translate }}
+      </ion-button> -->
 
       <!-- Login Link -->
       <div class="login-link">
-        <p>Already have an account? 
-          <a routerLink="/login" class="link">Sign in</a>
+        <p>{{ 'ALREADY_HAVE_ACCOUNT' | translate }} 
+          <a routerLink="/login" class="link">{{ 'SIGN_IN' | translate }}</a>
         </p>
       </div>
     </div>

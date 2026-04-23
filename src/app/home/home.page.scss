@@ -63,7 +63,7 @@ ion-content.home-bg {
   font-weight: bold;
   font-size: 1.8em;
   text-align: center;
-  color: #fae902;
+  color: #ffffff;
   font-family: 'ComicSansCustom', cursive, sans-serif;
   margin-top: 20px;
 }
@@ -78,11 +78,10 @@ ion-content.home-bg {
 }
 
 .subject {
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  padding-top: 100%; /* Makes it a perfect square */
   border-radius: 25px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
   box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s ease, box-shadow 0.3s ease;
   cursor: pointer;
@@ -93,13 +92,18 @@ ion-content.home-bg {
   box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.3);
 }
 
-.lbl {
+.subject .lbl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   font-size: 1.5em;
   font-weight: bold;
   color: white;
   font-family: 'ComicSansCustom', cursive, sans-serif;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
 }
+
 
 /* Colors */
 .bassa { background-color: #cc99ff; }
@@ -111,4 +115,13 @@ ion-content.home-bg {
 .swahili { background-color: #66ff66; }
 .wolof { background-color: #8766ff; }
 .yoruba { background-color: #ff7866; }
+.twi { background-color: #668fff; }
+.zulu { 
+  background-color: #009688;  /* Teal — looks good with kids style */ 
+}
+
+.lingala { 
+  background-color: #ff6699;  /* Pinkish — matches the theme */ 
+}
+
 

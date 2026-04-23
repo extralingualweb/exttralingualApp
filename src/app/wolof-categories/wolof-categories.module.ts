@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { WolofCategoriesPageRoutingModule } from './wolof-categories-routing.module';
 
 import { WolofCategoriesPage } from './wolof-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    WolofCategoriesPageRoutingModule
+    WolofCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [WolofCategoriesPage]
 })

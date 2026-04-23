@@ -7,14 +7,17 @@ import { IonicModule } from '@ionic/angular';
 import { FreCategoriesPageRoutingModule } from './fre-categories-routing.module';
 
 import { FreCategoriesPage } from './fre-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    FreCategoriesPageRoutingModule
+    FreCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [FreCategoriesPage]
 })
 export class FreCategoriesPageModule {}
+ 

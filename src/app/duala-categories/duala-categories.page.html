@@ -4,42 +4,37 @@
       <ion-back-button color="dark"></ion-back-button>
     </ion-buttons>
     <ion-title>
-      <img
-        class="image"
-        src="assets/logo.png"
-        alt="Logo"
-        width="100"
-        height="60"
-      />
+      <img class="image" src="assets/logo.png" alt="Logo" width="100" height="60" />
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="back">
 
-  <!-- ✅ Language Heading -->
+  <!-- Language Heading -->
   <div class="language-heading">
     <ion-icon name="language-outline" class="language-icon"></ion-icon>
-    <h2>Duala Language Learning</h2>
-    <p class="language-subtitle">Explore visual and audio learning materials</p>
+
+    <h2>{{ 'DUALA_TITLE' | translate }}</h2>
+    <p class="language-subtitle">{{ 'SUBTITLE' | translate }}</p>
   </div>
 
   <!-- Beginner -->
   <div class="rounded beginner" tappable routerLink="/duala-audio-beginner">
     <ion-icon name="leaf-outline" class="icon"></ion-icon>
-    <p class="paragraph">Beginner Lessons</p>
+    <p class="paragraph">{{ 'BEGINNER_LESSONS' | translate }}</p>
   </div>
 
   <!-- Intermediate -->
-  <div class="rounded intermediate" tappable (click)="commingSoon()">
+  <div class="rounded intermediate" tappable (click)="comingSoon()">
     <ion-icon name="book-outline" class="icon"></ion-icon>
-    <p class="paragraph">Intermediate Lessons</p>
+    <p class="paragraph">{{ 'INTERMEDIATE_LESSONS' | translate }}</p>
   </div>
 
   <!-- Advanced -->
-  <div class="rounded advanced" tappable (click)="commingSoon()">
+  <div class="rounded advanced" tappable (click)="comingSoon()">
     <ion-icon name="trophy-outline" class="icon"></ion-icon>
-    <p class="paragraph">Advanced Lessons</p>
+    <p class="paragraph">{{ 'ADVANCED_LESSONS' | translate }}</p>
   </div>
 
 </ion-content>

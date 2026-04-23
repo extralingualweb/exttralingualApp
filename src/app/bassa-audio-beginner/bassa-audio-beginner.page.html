@@ -1,9 +1,13 @@
-<!-- bassa-audio-beginner.page.html -->
 <ion-header>
   <ion-toolbar class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button color="dark"></ion-back-button>
+      <ion-back-button color="dark" defaultHref="/home" *ngIf="viewMode === 'categories'"></ion-back-button>
+      <ion-button *ngIf="viewMode === 'items'" (click)="backToCategories()" fill="clear" class="back-button">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        {{ 'BACK' | translate }}
+      </ion-button>
     </ion-buttons>
+    
     <ion-title>
       <img class="image" src="assets/logo.png" alt="Logo" width="100" height="60" />
     </ion-title>
@@ -11,172 +15,131 @@
 </ion-header>
 
 <ion-content class="content-bg">
-  <!-- Show lessons list only when PDF viewer is NOT visible -->
-  <div *ngIf="!showPdfViewer">
-    <!-- 🎧 Page Description -->
-    <div class="language-heading ion-text-center">
-      <ion-icon name="book-musical-outline" class="language-icon"></ion-icon>
-      <h2>Bassa Beginner Lessons</h2>
-      <p class="language-subtitle">
-        Listen to audio lessons while following along with the reading materials.
+  <!-- 🎯 Language Header -->
+  <div class="language-header ion-text-center" *ngIf="viewMode === 'categories'">
+    <div class="language-avatar">
+      <ion-icon name="language-outline" class="language-icon"></ion-icon>
+    </div>
+    <h1 class="language-title">{{ languageName }}</h1>
+    <p class="language-subtitle">
+      {{ 'BEGINNER_AUDIO' | translate }} • 
+      {{ totalItems }} {{ getPluralText(totalItems, 'ITEM', 'ITEMS') }}
+    </p>
+    
+    <!-- Progress Stats -->
+    <div class="progress-stats" *ngIf="languageProgress">
+      <div class="stat-item">
+        <span class="stat-number">{{ languageProgress.lessonsCompleted || 0 }}</span>
+        <span class="stat-label">{{ 'LESSONS_COMPLETED' | translate }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ languageProgress.practiceTime || 0 }}m</span>
+        <span class="stat-label">{{ 'PRACTICE_TIME' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📚 Categories Grid -->
+  <div class="categories-section" *ngIf="viewMode === 'categories' && !isLoading">
+    <h2 class="section-title">{{ 'AUDIO_CATEGORIES' | translate }}</h2>
+    
+    <div class="categories-grid">
+      <ion-card 
+        *ngFor="let category of categories" 
+        class="category-card"
+        (click)="selectCategory(category)">
+        
+        <div class="category-icon">
+          <ion-icon [name]="category.icon"></ion-icon>
+        </div>
+        
+        <ion-card-header>
+          <ion-card-title>{{ getDisplayCategoryName(category.name) }}</ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <p>
+            {{ category.count }} 
+            {{ category.count === 1 ? ('ITEM' | translate) : ('ITEMS' | translate) }}
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- 📖 Audio Items List - FILTERED TABLE -->
+  <div class="phrases-section" *ngIf="viewMode === 'items'">
+    <div class="course-header">
+      <ion-button fill="clear" (click)="backToCategories()" class="back-button">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        {{ 'BACK' | translate }}
+      </ion-button>
+      <h2 class="course-title">{{ getDisplayCategoryName(selectedCategory) }}</h2>
+      <p class="course-subtitle">
+        {{ getGroupedItems().length }} 
+        {{ getPluralText(getGroupedItems().length, 'PHRASE', 'PHRASES') }}
+        <span *ngIf="selectedCategory !== 'all'">({{ 'FILTERED' | translate }})</span>
       </p>
     </div>
 
-    <!-- ⚠️ Error State -->
-    <div *ngIf="error && !isLoading" class="ion-text-center ion-padding">
-      <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
-      <p>{{ error }}</p>
-      <ion-button (click)="retryLoading()" fill="outline" color="primary">
-        Try Again
-      </ion-button>
-    </div>
-
-    <!-- ⏳ Loading Spinner -->
-    <div *ngIf="isLoading" class="spinner-wrapper ion-text-center">
-      <ion-spinner name="crescent"></ion-spinner>
-      <p class="spinner-text">Loading lessons...</p>
-    </div>
-
-    <!-- Lessons List -->
-    <div *ngIf="!isLoading && !error && playlist.length > 0" class="lessons-section">
-      <h3 class="section-title">Lessons</h3>
-      
-      <ion-list>
-        <ion-item
-        *ngFor="let track of playlist"
-        tappable
-        (click)="start(track)"
-        [class.active]="track === activeTrack"
-        class="track-item"
-        [disabled]="track.loading"
-      >
-        <ion-spinner 
-          *ngIf="track.loading" 
-          slot="start" 
-          name="crescent" 
-          color="primary"
-        ></ion-spinner>
-        
-        <div *ngIf="!track.loading" slot="start" class="lesson-icon">
-          <ion-icon
-            name="musical-notes-outline"
-          ></ion-icon>
-        </div>
-        
-        <ion-label class="track-label">
-          <div class="track-name-row">
-            <strong class="lesson-name">{{ track.name }}</strong>
-            <span *ngIf="!track.loading && track.pdfUrl" class="doc-badge">
-              <ion-icon name="book-outline"></ion-icon> Document Available
-            </span>
-            <span *ngIf="!track.loading && !track.pdfUrl" class="no-doc-badge">
-              <ion-icon name="document-outline"></ion-icon> None
-            </span>
+    <!-- Filtered Phrases Table -->
+    <div class="phrases-table">
+      <div class="table-body">
+        <div *ngFor="let group of getGroupedItems()">
+          <!-- English + Translation Row -->
+          <div class="phrase-row">
+            
+            <!-- English Column with Audio -->
+            <div class="english-column" *ngIf="group.english" (click)="playAudio(group.english)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.english) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="english-text">{{ group.english.text }}</span>
+            </div>
+            <div class="english-column" *ngIf="!group.english">
+              <!-- Empty English column -->
+            </div>
+            
+            <!-- Translation Column with Audio -->
+            <div class="translated-column" *ngIf="group.translation" (click)="playAudio(group.translation)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.translation) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="translated-text">{{ group.translation.text }}</span>
+            </div>
+            <div class="translated-column" *ngIf="!group.translation && group.english" (click)="playAudio(group.english)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.english) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="translated-text">{{ group.english.text }}</span>
+            </div>
           </div>
-          <p *ngIf="track.loading" class="loading-text">Loading audio...</p>
-        </ion-label>
-      </ion-item>
-
-      </ion-list>
+        </div>
+      </div>
     </div>
 
-    <!-- 🚫 Empty State -->
-    <div *ngIf="!isLoading && !error && playlist.length === 0" class="ion-text-center ion-padding">
-      <p>No lessons available.</p>
+    <!-- Empty State -->
+    <div *ngIf="getGroupedItems().length === 0 && !isLoading" class="empty-state">
+      <ion-icon name="search-outline" size="large" color="medium"></ion-icon>
+      <p>{{ 'NO_PHRASES_FOUND' | translate }}</p>
     </div>
   </div>
 
-  <!-- PDF Viewer - Takes full screen when active -->
-  <div *ngIf="showPdfViewer" class="fullscreen-pdf-section">
-    <div class="pdf-header">
-      <h3>{{ currentPdfName }}</h3>
-      <div class="pdf-controls">
-        <!-- <ion-button 
-          fill="clear" 
-          size="small" 
-          (click)="toggleAutoScroll()"
-          [color]="autoScrollEnabled ? 'primary' : 'medium'"
-        >
-          <ion-icon 
-            [name]="autoScrollEnabled ? 'play-circle' : 'play-circle-outline'" 
-            slot="start"
-          ></ion-icon>
-          Auto-scroll: {{ autoScrollEnabled ? 'ON' : 'OFF' }}
-        </ion-button>
-        <ion-button 
-          fill="clear" 
-          size="small" 
-          (click)="downloadDocument()" 
-          color="primary"
-          *ngIf="currentPdfUrl"
-        >
-          <ion-icon name="download" slot="start"></ion-icon>
-          Download
-        </ion-button> -->
-        <ion-button fill="clear" size="small" (click)="closePdfViewer()" color="medium">
-          <ion-icon name="close" slot="start"></ion-icon>
-          Close
-        </ion-button>
-      </div>
-    </div>
-    
-    <div class="pdf-container" #pdfViewer>
-      <div *ngIf="isPdfLoading" class="pdf-loading">
-        <ion-spinner name="crescent"></ion-spinner>
-        <p>Loading document...</p>
-      </div>
-      <iframe 
-        #pdfIframe
-        *ngIf="currentPdfUrl && !isPdfLoading"
-        [src]="currentPdfUrl" 
-        class="pdf-iframe"
-        frameborder="0"
-        (load)="isPdfLoading = false"
-      ></iframe>
-    </div>
+  <!-- ⏳ Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ 'LOADING_AUDIO' | translate }}</p>
+  </div>
+
+  <!-- ❌ Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+    <p>{{ error }}</p>
+    <ion-button (click)="loadAudioData()" fill="outline">
+      {{ 'TRY_AGAIN' | translate }}
+    </ion-button>
   </div>
 </ion-content>
-
-<!-- 🎵 Player Controls -->
-<ion-footer *ngIf="activeTrack" class="slide-up-footer">
-  <ion-toolbar color="danger">
-    <ion-grid>
-      <ion-row>
-        <ion-col size="12" class="ion-text-center">
-          <strong>{{ activeTrack.name }}</strong>
-          <p *ngIf="currentPdfName && showPdfViewer" class="now-playing-pdf">📖 {{ currentPdfName }}</p>
-        </ion-col>
-      </ion-row>
-
-      <ion-row>
-        <ion-col size="12">
-          <ion-range
-            #range
-            [(ngModel)]="progress"
-            max="100"
-            color="light"
-            (ionChange)="seek()"
-          ></ion-range>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-
-    <div class="player-controls">
-      <ion-button fill="clear" (click)="prev()" color="light" [disabled]="!activeTrack">
-        <img src="assets/back.png" class="control-icon" />
-      </ion-button>
-
-      <ion-button fill="clear" (click)="togglePlayer(false)" *ngIf="!isPlaying" color="light">
-        <img src="assets/play.png" class="control-icon" />
-      </ion-button>
-
-      <ion-button fill="clear" (click)="togglePlayer(true)" *ngIf="isPlaying" color="light">
-        <img src="assets/pause.png" class="control-icon" />
-      </ion-button>
-
-      <ion-button fill="clear" (click)="next()" color="light" [disabled]="!activeTrack">
-        <img src="assets/forward.png" class="control-icon" />
-      </ion-button>
-    </div>
-  </ion-toolbar>
-</ion-footer>

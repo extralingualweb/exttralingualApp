@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { YorubaCategoriesPageRoutingModule } from './yoruba-categories-routing.module';
 
 import { YorubaCategoriesPage } from './yoruba-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    YorubaCategoriesPageRoutingModule
-  ],
+    YorubaCategoriesPageRoutingModule,
+    TranslateModule.forChild()
+  ], 
   declarations: [YorubaCategoriesPage]
 })
 export class YorubaCategoriesPageModule {}

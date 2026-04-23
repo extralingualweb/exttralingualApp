@@ -7,14 +7,17 @@ import { IonicModule } from '@ionic/angular';
 import { BassaCategoriesPageRoutingModule } from './bassa-categories-routing.module';
 
 import { BassaCategoriesPage } from './bassa-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    BassaCategoriesPageRoutingModule
+    BassaCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [BassaCategoriesPage]
 })
 export class BassaCategoriesPageModule {}
+ 

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { LoadingController, AlertController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core'; // Add this
 
 @Component({
   selector: 'app-register',
@@ -17,7 +18,8 @@ export class RegisterPage implements OnInit {
     private authService: AuthService,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
-    private router: Router
+    private router: Router,
+    private translate: TranslateService // Add this
   ) { }
 
   ngOnInit() {
@@ -26,22 +28,31 @@ export class RegisterPage implements OnInit {
 
   async register() {
     if (!this.email || !this.password || !this.confirmPassword) {
-      this.showAlert('Error', 'Please fill in all fields');
+      this.showAlert(
+        this.translate.instant('ERROR'), 
+        this.translate.instant('FILL_ALL_FIELDS')
+      );
       return;
     }
 
     if (this.password !== this.confirmPassword) {
-      this.showAlert('Error', 'Passwords do not match');
+      this.showAlert(
+        this.translate.instant('ERROR'), 
+        this.translate.instant('PASSWORDS_DO_NOT_MATCH')
+      );
       return;
     }
 
     if (this.password.length < 6) {
-      this.showAlert('Error', 'Password should be at least 6 characters');
+      this.showAlert(
+        this.translate.instant('ERROR'), 
+        this.translate.instant('PASSWORD_MIN_6_CHARACTERS')
+      );
       return;
     }
 
     const loading = await this.loadingCtrl.create({
-      message: 'Creating account...',
+      message: this.translate.instant('CREATING_ACCOUNT'),
     });
     await loading.present();
 
@@ -50,20 +61,29 @@ export class RegisterPage implements OnInit {
       await loading.dismiss();
 
       if (result.success) {
-        this.showAlert('Success', 'Account created successfully!');
+        this.showAlert(
+          this.translate.instant('SUCCESS'), 
+          this.translate.instant('ACCOUNT_CREATED_SUCCESS')
+        );
         this.router.navigate(['/home']);
       } else {
-        this.showAlert('Registration Failed', result.error);
+        this.showAlert(
+          this.translate.instant('REGISTRATION_FAILED'), 
+          result.error
+        );
       }
     } catch (error) {
       await loading.dismiss();
-      this.showAlert('Registration Failed', 'An unexpected error occurred');
+      this.showAlert(
+        this.translate.instant('REGISTRATION_FAILED'), 
+        this.translate.instant('UNEXPECTED_ERROR_REGISTRATION')
+      );
     }
   }
 
   async registerWithGoogle() {
     const loading = await this.loadingCtrl.create({
-      message: 'Signing up with Google...',
+      message: this.translate.instant('SIGNING_UP_GOOGLE'),
     });
     await loading.present();
 
@@ -74,11 +94,17 @@ export class RegisterPage implements OnInit {
       if (result.success) {
         this.router.navigate(['/home']);
       } else {
-        this.showAlert('Google Sign Up Failed', result.error);
+        this.showAlert(
+          this.translate.instant('GOOGLE_SIGNUP_FAILED'), 
+          result.error
+        );
       }
     } catch (error) {
       await loading.dismiss();
-      this.showAlert('Google Sign Up Failed', 'An unexpected error occurred');
+      this.showAlert(
+        this.translate.instant('GOOGLE_SIGNUP_FAILED'), 
+        this.translate.instant('UNEXPECTED_ERROR_REGISTRATION')
+      );
     }
   }
 
@@ -86,7 +112,7 @@ export class RegisterPage implements OnInit {
     const alert = await this.alertCtrl.create({
       header,
       message,
-      buttons: ['OK']
+      buttons: [this.translate.instant('OK')]
     });
     await alert.present();
   }

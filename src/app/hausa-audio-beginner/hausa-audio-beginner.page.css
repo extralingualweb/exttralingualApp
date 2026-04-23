@@ -3,8 +3,8 @@
  ************************************/
 .content-bg {
   --background: linear-gradient(180deg, #fdf6ff, #fffafc);
-  padding: 0;
   font-family: 'Poppins', sans-serif;
+  padding-bottom: 70px;
 }
 
 ion-toolbar {
@@ -24,197 +24,318 @@ ion-toolbar {
 }
 
 /************************************
- * HEADING SECTION
+ * LANGUAGE HEADER SECTION
  ************************************/
-.language-heading {
+.language-header {
   text-align: center;
-  margin: 25px 15px;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 18px;
-  padding: 20px 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  /* keep gradient but ensure it ends with the requested main colour */
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #920F6C 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 30px 15px;
+  margin: 20px 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.language-avatar {
+  background: rgba(255, 255, 255, 0.2);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .language-icon {
-  font-size: 2.8em;
-  color: #ff66ff;
+  font-size: 2.4em;
+  color: white;
   animation: pulse 2s infinite;
 }
 
-.language-heading h2 {
+.language-title {
   font-size: 1.8em;
-  margin: 10px 0 5px;
   font-weight: 700;
-  color: #333;
+  margin: 10px 0 5px;
 }
 
 .language-subtitle {
-  color: #555;
   font-size: 1em;
-  margin: 0;
+  opacity: 0.9;
+  margin-bottom: 20px;
 }
 
 /************************************
- * LESSONS SECTION
+ * PROGRESS STATS
  ************************************/
-.lessons-section {
+.progress-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+/************************************
+ * CATEGORY CARDS VIEW
+ ************************************/
+.categories-section {
   padding: 15px;
 }
 
+/* section title now uses main accent */
 .section-title {
-  color: #9c27b0;
-  margin: 0 0 20px 0;
-  font-size: 1.3em;
+  color: #920F6C;
   text-align: center;
+  margin-bottom: 20px;
   font-weight: 600;
+  font-size: 1.3em;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.category-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  background: linear-gradient(135deg, #fff8fb, #fef4ff);
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: scale(1.03);
+}
+
+/* you can keep category-icon as-is, or change to the accent if preferred */
+.category-icon {
+  font-size: 2.4em;
+  color: #920F6C;
+  margin-top: 15px;
 }
 
 /************************************
- * LESSON LIST
+ * PHRASES SECTION - FULL SCREEN MODE
  ************************************/
-ion-list {
+.phrases-section {
+  background: #ffffff;
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  --course-header-height: 120px;
+}
+
+/* course-header gradient end changed to main accent */
+.course-header {
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #920F6C 100%);
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-height: var(--course-header-height);
+}
+
+.back-button {
+  --color: white;
+  position: absolute;
+  left: 0;
+  top: 65%;
+  transform: translateY(-50%);
+  z-index: 1002;
+}
+
+.course-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  color: white;
+}
+
+.course-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-size: 0.9em;
+}
+
+/************************************
+ * PHRASES TABLE - FLEXBOX APPROACH
+ ************************************/
+.phrases-table {
+  width: 100%;
   background: transparent;
   padding: 0 10px;
 }
 
-.track-item {
-  border-radius: 18px;
-  margin: 10px 0;
-  background: linear-gradient(90deg, #fff8fb, #fef4ff);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-  border-left: 6px solid transparent;
-  transition: all 0.3s ease;
-  --min-height: 70px;
+/* Table body */
+.table-body {
+  width: 100%;
 }
 
-.track-item:hover {
-  transform: scale(1.02);
-}
-
-.track-item.active {
-  border-left-color: #26c6da;
-  background: linear-gradient(90deg, #e0f7f9, #d7f4f7);
-}
-
-/************************************
- * ICONS & LABELS
- ************************************/
-.lesson-icon {
+/* Phrase Row - Flexbox for equal columns */
+.phrase-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffe1ff;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  margin-right: 12px;
-}
-
-.lesson-icon ion-icon {
-  font-size: 1.6em;
-  color: #ff66ff;
-}
-
-.track-item.active .lesson-icon {
-  background: #c8f4f6;
-}
-
-.track-label {
-  font-size: 1.1em;
-  color: #2c3e50;
-}
-
-.track-name-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.lesson-name {
-  font-weight: 600;
-  color: #2c3e50;
-}
-
-.doc-badge,
-.no-doc-badge {
-  padding: 4px 10px;
+  background: white;
   border-radius: 12px;
-  font-size: 0.9em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  margin: 8px 0;
+  min-height: 60px;
+  width: 100%;
+}
+
+.phrase-row:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* English Column - Left Side with Audio Icon */
+.english-column {
+  flex: 0 0 50%;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+  text-align: left;
+  color: #333;
   font-weight: 500;
+  font-size: 1.05em;
+  border-right: 1px solid #f0f0f0;
+  border-radius: 12px 0 0 12px;
+  box-sizing: border-box;
+  min-height: 60px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.english-column:hover {
+  background: rgba(51, 51, 51, 0.05);
+}
+
+.english-text {
+  word-break: break-word;
+}
+
+/* Translated Column - Right Side with Audio Icon */
+/* translated text and audio icon use the requested main colour */
+.translated-column {
+  flex: 0 0 50%;
+  padding: 20px 16px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  color: #920F6C;            /* MAIN ACCENT */
+  font-weight: 600;
+  font-size: 1.05em;
+  transition: all 0.2s ease;
+  border-radius: 0 12px 12px 0;
+  box-sizing: border-box;
+  min-height: 60px;
 }
 
-.doc-badge ion-icon,
-.no-doc-badge ion-icon {
-  font-size: 1em;
+/* Hover uses translucent background derived from main accent to keep hover visible */
+.translated-column:hover {
+  color: #920F6C;
+  background: rgba(146, 15, 108, 0.06); /* subtle accent background on hover */
 }
 
-.doc-badge {
-  color: #2e7d32;
-  background: rgba(46, 125, 50, 0.1);
-  border: 1px solid rgba(46, 125, 50, 0.2);
+/* Audio Icon - Common for both columns */
+.audio-icon {
+  margin-right: 10px;
+  font-size: 1.4em;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
 }
 
-.no-doc-badge {
-  color: #757575;
-  background: rgba(108, 117, 125, 0.1);
-  border: 1px solid rgba(108, 117, 125, 0.15);
+/* English audio icon - dark colour */
+.english-column .audio-icon {
+  color: #333;
 }
 
-.loading-text {
-  margin-top: 4px;
-  font-size: 0.9em;
-  color: #ff6b00;
-  font-style: italic;
+.english-column:hover .audio-icon {
+  color: #555;
+}
+
+/* Translation audio icon - now uses main accent */
+.translated-column .audio-icon {
+  color: #920F6C;
+}
+
+/* Keep hover icon colour consistent with translated text */
+.translated-column:hover .audio-icon {
+  color: #920F6C;
+}
+
+/* Playing state for audio icons - use main accent so playing state is consistent */
+.english-column .audio-icon[name="pause-circle"],
+.translated-column .audio-icon[name="pause-circle"] {
+  color: #920F6C;
 }
 
 /************************************
- * PLAYER CONTROLS
+ * EMPTY STATE
  ************************************/
-.player-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 8px;
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
 }
 
-.control-icon {
-  width: 38px;
-  height: 38px;
+.empty-state ion-icon {
+  font-size: 3em;
+  margin-bottom: 16px;
 }
 
-ion-range {
-  padding: 0 16px;
-}
-
-.now-playing-pdf {
-  margin: 5px 0 0 0;
-  font-size: 0.85em;
-  color: #e0e0e0;
+.empty-state p {
+  font-size: 1.1em;
+  margin: 0;
 }
 
 /************************************
- * SLIDE-UP FOOTER ANIMATION
+ * LOADING & ERROR STATES
  ************************************/
-.slide-up-footer {
-  animation: slideUp 0.4s ease-out;
+.loading-container,
+.error-container {
+  text-align: center;
+  margin-top: 25%;
+  padding: 20px;
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+.loading-container ion-spinner {
+  color: #920F6C;
+}
+
+.error-container p {
+  color: #444;
+  margin-bottom: 20px;
 }
 
 /************************************
@@ -227,355 +348,210 @@ ion-range {
 }
 
 /************************************
- * LOADING & ERROR STATES
- ************************************/
-.spinner-wrapper {
-  margin-top: 30%;
-}
-
-.spinner-text {
-  margin-top: 10px;
-  color: #444;
-  font-size: 14px;
-}
-
-/************************************
- * PDF VIEWER - FIXED STRUCTURE
- ************************************/
-.pdf-viewer-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
- bottom: 0; /* Leave space for footer */
-  background: white;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Only hide the main content (ion-content) when PDF is open */
-.pdf-viewer-container ~ ion-content {
-  display: none !important;
-}
-
-/* Ensure footer stays on top of PDF */
-ion-footer {
-  z-index: 1001 !important;
-  position: relative;
-}
-
-.pdf-controls-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  background: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border-bottom: 1px solid #e0e0e0;
-  flex-wrap: wrap;
-  gap: 10px;
-  z-index: 1001;
-  flex-shrink: 0;
-}
-
-.pdf-title h3 {
-  margin: 0;
-  color: #333;
-  font-size: 1.2em;
-  font-weight: 600;
-}
-
-.pdf-controls {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.pdf-content-container {
-  flex: 1;
-  position: relative;
-  background: white;
-  overflow: hidden;
-  z-index: 1000;
-}
-
-/************************************
- * PDF CONTENT - ZOOMABLE AREA ONLY
- ************************************/
-.pdf-scroll-container {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-  background: #f0f0f0;
-}
-
-.zoomable-pdf-container {
-  transition: transform 0.15s ease-out;
-  transform-origin: center center;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100%;
-  min-width: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.pdf-iframe {
-  border: none;
-  background: white;
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100%;
-  max-height: 100%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.pdf-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: #666;
-  background: white;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1002;
-}
-
-/************************************
- * ZOOM CONTROLS - SEPARATE FROM CONTENT
- ************************************/
-.zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 25px;
-  padding: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  border: 1px solid #e0e0e0;
-}
-
-.zoom-controls ion-button {
-  --padding-start: 8px;
-  --padding-end: 8px;
-  --padding-top: 6px;
-  --padding-bottom: 6px;
-  --border-radius: 50%;
-  margin: 0;
-  --background: transparent;
-  --background-hover: rgba(156, 39, 176, 0.1);
-  --background-activated: rgba(156, 39, 176, 0.2);
-}
-
-.zoom-controls ion-button ion-icon {
-  font-size: 1.2em;
-  color: #9c27b0;
-}
-
-.zoom-controls ion-badge {
-  font-size: 0.8em;
-  font-weight: 600;
-  padding: 6px 10px;
-  background: linear-gradient(135deg, #9c27b0, #7b1fa2);
-  color: white;
-  border-radius: 15px;
-  min-width: 60px;
-}
-
-.zoom-controls ion-button[disabled] {
-  opacity: 0.4;
-}
-
-.zoom-controls ion-button[disabled] ion-icon {
-  color: #bdbdbd;
-}
-
-/************************************
- * PDF CONTENT - ZOOMABLE AREA ONLY
- ************************************/
-.pdf-scroll-container {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-}
-
-.zoomable-pdf-container {
-  transition: transform 0.15s ease-out;
-  transform-origin: top center;
-  background: white;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.pdf-iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-
-
-.pdf-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: #666;
-  background: white;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1002;
-}
-
-/************************************
- * TOUCH-FRIENDLY ZOOM HINTS
- ************************************/
-.zoom-hint {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 25px;
-  font-size: 0.9em;
-  z-index: 100;
-  animation: fadeInOut 3s ease-in-out;
-  pointer-events: none;
-}
-
-@keyframes fadeInOut {
-  0% { opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/************************************
- * SMOOTH SCROLLING FOR ZOOMED CONTENT
- ************************************/
-.pdf-scroll-container::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-.pdf-scroll-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-
-.pdf-scroll-container::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 4px;
-}
-
-.pdf-scroll-container::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}
-
-/************************************
  * RESPONSIVE DESIGN
  ************************************/
 @media (max-width: 767px) {
-  .pdf-controls-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px;
+  .language-header {
+    padding: 20px 10px;
+    margin: 15px 10px;
   }
-
-  .pdf-controls {
-    width: 100%;
-    justify-content: space-between;
-    margin-top: 8px;
+  
+  .language-title {
+    font-size: 1.5em;
   }
-
-  .zoom-controls {
-    order: -1;
-  }
-
-  .zoom-controls ion-badge {
-    font-size: 0.75em;
-    padding: 4px 8px;
-    min-width: 50px;
-  }
-
-  .zoom-controls ion-button {
-    --padding-start: 6px;
-    --padding-end: 6px;
-    --padding-top: 4px;
-    --padding-bottom: 4px;
-  }
-
-  .zoom-controls ion-button ion-icon {
-    font-size: 1em;
-  }
-
-  .track-label {
-    font-size: 1em;
-  }
-
-  .player-controls {
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
   }
-
-  .control-icon {
-    width: 30px;
-    height: 30px;
+  
+  .phrases-table {
+    padding: 0 8px;
+  }
+  
+  .phrase-row {
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    min-height: 50px;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 16px 12px;
+    font-size: 1em;
+    line-height: 1.4;
+    min-height: 50px;
+  }
+  
+  .english-column {
+    border-radius: 10px 0 0 10px;
+  }
+  
+  .translated-column {
+    border-radius: 0 10px 10px 0;
+  }
+  
+  .audio-icon {
+    margin-right: 8px;
+    font-size: 1.3em;
+  }
+  
+  .course-header {
+    padding: 15px 10px;
+    min-height: auto; 
+  }
+  
+  .course-title {
+    font-size: 1.2em;
+  }
+  
+  .back-button {
+    font-size: 0.9em;
+  }
+  
+  .progress-stats {
+    gap: 15px;
+  }
+  
+  .stat-number {
+    font-size: 1.3em;
   }
 
-  .language-heading {
-    margin: 15px 10px 20px;
+  .heading-content {
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 0.95em;
   }
-
-  .language-heading h2 {
-    font-size: 1.4em;
-  }
-
-  .track-item {
-    --min-height: 65px;
+  
+  .heading-row {
+    padding: 14px 12px;
   }
 }
 
 @media (max-width: 480px) {
-  .pdf-title h3 {
-    font-size: 1em;
+  .language-header {
+    margin: 10px 8px;
+    padding: 15px 8px;
   }
-
-  .zoom-controls {
-    gap: 2px;
-    padding: 3px;
+  
+  .language-title {
+    font-size: 1.3em;
   }
-
-  .zoom-controls ion-badge {
-    min-width: 45px;
-    font-size: 0.7em;
+  
+  .language-subtitle {
+    font-size: 0.9em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 14px 10px;
+    font-size: 0.95em;
+  }
+  
+  .phrases-table {
+    padding: 0 6px;
+  }
+  
+  .heading-row {
+    padding: 12px 10px;
+  }
+  
+  .heading-content {
+    font-size: 0.9em;
+  }
+  
+  .audio-icon {
+    margin-right: 6px;
+    font-size: 1.2em;
   }
 }
 
 @media (max-width: 360px) {
-  .track-name-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+  .progress-stats {
+    gap: 10px;
   }
+  
+  .stat-number {
+    font-size: 1.2em;
+  }
+  
+  .stat-label {
+    font-size: 0.8em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .english-column,
+  .translated-column {
+    padding: 12px 8px;
+    font-size: 0.9em;
+    min-height: 45px;
+  }
+  
+  .phrases-table {
+    padding: 0 4px;
+  }
+  
+  .phrase-row {
+    min-height: 45px;
+  }
+  
+  .audio-icon {
+    margin-right: 5px;
+    font-size: 1.1em;
+  }
+  
+  .heading-row {
+    padding: 10px 8px;
+  }
+  
+  .heading-content {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 320px) {
+  .english-column,
+  .translated-column {
+    padding: 10px 6px;
+    font-size: 0.85em;
+    min-height: 40px;
+  }
+  
+  .audio-icon {
+    margin-right: 4px;
+    font-size: 1em;
+  }
+  
+  .phrase-row {
+    min-height: 40px;
+  }
+  
+  .heading-row {
+    padding: 8px 6px;
+  }
+  
+  .heading-content {
+    font-size: 0.8em;
+  }
+  
+  .heading-icon {
+    font-size: 0.9em;
+    margin-right: 4px;
+  }
+}
+
+/* Ensure columns stay equal on all screens */
+.english-column,
+.translated-column {
+  flex: 0 0 50% !important;
+  min-width: 50% !important;
+  max-width: 50% !important;
 }

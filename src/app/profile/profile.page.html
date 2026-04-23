@@ -1,106 +1,168 @@
 <ion-header>
   <ion-toolbar class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button color="dark"></ion-back-button>
+      <ion-back-button 
+        defaultHref="/tabs/home" 
+        color="dark"
+        text=""
+        icon="chevron-back"></ion-back-button>
     </ion-buttons>
-    <ion-title>
+    <ion-title class="ion-text-center">
       <img class="image" src="assets/logo.png" alt="Logo" width="100" height="60" />
     </ion-title>
+    <ion-buttons slot="end">
+      
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="profile-bg">
-  <div class="profile-container">
-    
-    <!-- User Info Card -->
-    <div class="user-card">
-      <div class="avatar-section">
-        <ion-avatar class="user-avatar">
-          <img [src]="user?.photoURL || 'assets/avatar.png'" alt="Profile" />
-        </ion-avatar>
-        <div class="user-info">
-          <p class="user-email">{{ user?.email }}</p>
-          <p class="join-date">Member since {{ joinDate }}</p>
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="user-avatar-container">
+      <ion-avatar class="user-avatar-large">
+        <img [src]="user?.photoURL || 'assets/avatar.png'" alt="Profile" />
+        <div class="avatar-edit" (click)="editProfile()">
+          <ion-icon name="camera-outline"></ion-icon>
         </div>
+      </ion-avatar>
+      
+      <div class="user-info-header">
+        <h2>{{ user?.displayName || 'Extralingual User' }}</h2>
+        <p class="user-email">{{ user?.email }}</p>
+        <p class="join-date">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ 'JOINED' | translate }} {{ joinDate }}
+        </p>
       </div>
     </div>
 
-    <!-- Profile Actions -->
-    <ion-list class="actions-list">
-      
-      <!-- Account Settings -->
-      <ion-list-header>
-        <ion-label>Account Settings</ion-label>
-      </ion-list-header>
-
-      <ion-item button (click)="editProfile()" class="action-item">
-        <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
-        <ion-label>Edit Profile</ion-label>
-      </ion-item>
-
-      <ion-item button (click)="changePassword()" class="action-item">
-        <ion-icon slot="start" name="lock-closed-outline" color="primary"></ion-icon>
-        <ion-label>Change Password</ion-label>
-      </ion-item>
-
-      <ion-item button (click)="viewProgress()" class="action-item">
-        <ion-icon slot="start" name="bar-chart-outline" color="primary"></ion-icon>
-        <ion-label>Learning Progress</ion-label>
-        <ion-badge slot="end" color="success">New</ion-badge>
-      </ion-item>
-
-      <!-- App Settings -->
-      <ion-list-header>
-        <ion-label>App Settings</ion-label>
-      </ion-list-header>
-
-      <ion-item button (click)="toggleNotifications()" class="action-item">
-        <ion-icon slot="start" name="notifications-outline" color="primary"></ion-icon>
-        <ion-label>Notifications</ion-label>
-        <ion-toggle slot="end" [checked]="notificationsEnabled"></ion-toggle>
-      </ion-item>
-
-      <ion-item button (click)="changeLanguage()" class="action-item">
-        <ion-icon slot="start" name="language-outline" color="primary"></ion-icon>
-        <ion-label>App Language</ion-label>
-        <ion-note slot="end">English</ion-note>
-      </ion-item>
-
-      <ion-item button (click)="contactSupport()" class="action-item">
-        <ion-icon slot="start" name="help-circle-outline" color="primary"></ion-icon>
-        <ion-label>Help & Support</ion-label>
-      </ion-item>
-
-      <!-- Legal -->
-      <ion-list-header>
-        <ion-label>Legal</ion-label>
-      </ion-list-header>
-
-      <ion-item button (click)="viewPrivacyPolicy()" class="action-item">
-        <ion-icon slot="start" name="shield-checkmark-outline" color="primary"></ion-icon>
-        <ion-label>Privacy Policy</ion-label>
-      </ion-item>
-
-      <ion-item button (click)="viewTerms()" class="action-item">
-        <ion-icon slot="start" name="document-text-outline" color="primary"></ion-icon>
-        <ion-label>Terms of Service</ion-label>
-      </ion-item>
-
-    </ion-list>
-
-    <!-- Logout Button -->
-    <div class="logout-section">
-      <ion-button 
-        (click)="logout()" 
-        expand="block" 
-        color="danger" 
-        class="logout-btn">
-        <ion-icon slot="start" name="log-out-outline"></ion-icon>
-        Log Out
-      </ion-button>
-      
-      <p class="app-version">ExtraLingual v1.0.0</p>
+    <!-- User Stats (Optional - if you want to show learning progress) -->
+    <div class="user-stats" *ngIf="userStats.lessonsCompleted > 0">
+      <div class="stat-item">
+        <div class="stat-value">{{ userStats.streakDays }}</div>
+        <div class="stat-label">{{ 'STREAK_DAYS' | translate }}</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">{{ userStats.lessonsCompleted }}</div>
+        <div class="stat-label">{{ 'LESSONS_COMPLETED' | translate }}</div>
+      </div>
+      <!-- <div class="stat-item">
+        <div class="stat-value">{{ userStats.level }}</div>
+        <div class="stat-label">{{ 'LEVEL' | translate }}</div>
+      </div> -->
+      <div class="stat-item" *ngIf="userStats.favoriteLanguage !== 'None'">
+        <div class="stat-value">{{ getTranslatedFavoriteLanguage() }}</div>
+        <div class="stat-label">{{ 'FAVORITE_LANGUAGE' | translate }}</div>
+      </div>
     </div>
+    </div>
+  <!-- Settings List -->
+  <ion-list class="settings-list" lines="full">
+    
+    <!-- Account Section -->
+    <ion-list-header class="list-header">
+      <ion-label>{{ 'ACCOUNT' | translate }}</ion-label>
+    </ion-list-header>
 
+    <ion-item button detail="false" (click)="editProfile()" class="setting-item">
+      <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'EDIT_PROFILE' | translate }}</h3>
+        <p>{{ 'EDIT_PROFILE_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" (click)="changePassword()" class="setting-item">
+      <ion-icon slot="start" name="lock-closed-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'CHANGE_PASSWORD' | translate }}</h3>
+        <p>{{ 'CHANGE_PASSWORD_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+    <!-- App Preferences -->
+    <ion-list-header class="list-header">
+      <ion-label>{{ 'PREFERENCES' | translate }}</ion-label>
+    </ion-list-header>
+
+    <ion-item class="setting-item">
+      <ion-icon slot="start" name="notifications-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'NOTIFICATIONS' | translate }}</h3>
+        <p>{{ 'NOTIFICATIONS_DESC' | translate }}</p>
+      </ion-label>
+      <ion-toggle slot="end" [checked]="notificationsEnabled" (ionChange)="toggleNotifications()"></ion-toggle>
+    </ion-item>
+
+    <ion-item button detail="false" (click)="changeLanguage()" class="setting-item">
+      <ion-icon slot="start" name="language-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'APP_LANGUAGE' | translate }}</h3>
+        <p>{{ 'APP_LANGUAGE_DESC' | translate }}</p>
+      </ion-label>
+      <ion-note slot="end" color="medium">{{ getCurrentLanguageName() }}</ion-note>
+    </ion-item>
+
+    <!-- Support -->
+    <ion-list-header class="list-header">
+      <ion-label>{{ 'SUPPORT' | translate }}</ion-label>
+    </ion-list-header>
+
+    <ion-item button detail="false" (click)="contactSupport()" class="setting-item">
+      <ion-icon slot="start" name="headset-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'HELP_SUPPORT' | translate }}</h3>
+        <p>{{ 'HELP_SUPPORT_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" (click)="rateApp()" class="setting-item">
+      <ion-icon slot="start" name="star-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'RATE_APP' | translate }}</h3>
+        <p>{{ 'RATE_APP_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+    <!-- Legal -->
+    <ion-list-header class="list-header">
+      <ion-label>{{ 'LEGAL' | translate }}</ion-label>
+    </ion-list-header>
+
+    <ion-item button detail="false" (click)="viewPrivacyPolicy()" class="setting-item">
+      <ion-icon slot="start" name="shield-checkmark-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'PRIVACY_POLICY' | translate }}</h3>
+        <p>{{ 'PRIVACY_POLICY_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" (click)="viewTerms()" class="setting-item">
+      <ion-icon slot="start" name="document-text-outline" color="medium"></ion-icon>
+      <ion-label>
+        <h3>{{ 'TERMS' | translate }}</h3>
+        <p>{{ 'TERMS_DESC' | translate }}</p>
+      </ion-label>
+    </ion-item>
+
+  </ion-list>
+
+  <!-- Logout Section -->
+  <div class="logout-section">
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      class="logout-btn"
+      (click)="logout()">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      {{ 'LOGOUT' | translate }}
+    </ion-button>
+    
+    <div class="app-info">
+      <p class="app-version">{{ 'APP_NAME' | translate }} v{{ appVersion }}</p>
+      <p class="copyright">{{ 'COPYRIGHT' | translate }}</p>
+    </div>
   </div>
+
 </ion-content>

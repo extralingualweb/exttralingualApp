@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { HausaAudioBeginnerPageRoutingModule } from './hausa-audio-beginner-routing.module';
 
 import { HausaAudioBeginnerPage } from './hausa-audio-beginner.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HausaAudioBeginnerPageRoutingModule
+    HausaAudioBeginnerPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [HausaAudioBeginnerPage]
 })
-export class HausaAudioBeginnerPageModule {}
+export class HausaAudioBeginnerPageModule {} 

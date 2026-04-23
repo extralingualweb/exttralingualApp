@@ -1,0 +1,145 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button color="dark" defaultHref="/home" *ngIf="viewMode === 'categories'"></ion-back-button>
+      <ion-button *ngIf="viewMode === 'items'" (click)="backToCategories()" fill="clear" class="back-button">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        {{ 'BACK' | translate }}
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title>
+      <img class="image" src="assets/logo.png" alt="Logo" width="100" height="60" />
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-bg">
+  <!-- 🎯 Language Header -->
+  <div class="language-header ion-text-center" *ngIf="viewMode === 'categories'">
+    <div class="language-avatar">
+      <ion-icon name="language-outline" class="language-icon"></ion-icon>
+    </div>
+    <h1 class="language-title">{{ languageName }}</h1>
+    <p class="language-subtitle">
+      {{ 'BEGINNER_AUDIO' | translate }} • 
+      {{ totalItems }} {{ getPluralText(totalItems, 'ITEM', 'ITEMS') }}
+    </p>
+    
+    <!-- Progress Stats -->
+    <div class="progress-stats" *ngIf="languageProgress">
+      <div class="stat-item">
+        <span class="stat-number">{{ languageProgress.lessonsCompleted || 0 }}</span>
+        <span class="stat-label">{{ 'LESSONS_COMPLETED' | translate }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">{{ languageProgress.practiceTime || 0 }}m</span>
+        <span class="stat-label">{{ 'PRACTICE_TIME' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📚 Categories Grid -->
+  <div class="categories-section" *ngIf="viewMode === 'categories' && !isLoading">
+    <h2 class="section-title">{{ 'AUDIO_CATEGORIES' | translate }}</h2>
+    
+    <div class="categories-grid">
+      <ion-card 
+        *ngFor="let category of categories" 
+        class="category-card"
+        (click)="selectCategory(category)">
+        
+        <div class="category-icon">
+          <ion-icon [name]="category.icon"></ion-icon>
+        </div>
+        
+        <ion-card-header>
+          <ion-card-title>{{ getDisplayCategoryName(category.name) }}</ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <p>
+            {{ category.count }} 
+            {{ category.count === 1 ? ('ITEM' | translate) : ('ITEMS' | translate) }}
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- 📖 Audio Items List - FILTERED TABLE -->
+  <div class="phrases-section" *ngIf="viewMode === 'items'">
+    <div class="course-header">
+      <ion-button fill="clear" (click)="backToCategories()" class="back-button">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        {{ 'BACK' | translate }}
+      </ion-button>
+      <h2 class="course-title">{{ getDisplayCategoryName(selectedCategory) }}</h2>
+      <p class="course-subtitle">
+        {{ getGroupedItems().length }} 
+        {{ getPluralText(getGroupedItems().length, 'PHRASE', 'PHRASES') }}
+        <span *ngIf="selectedCategory !== 'all'">({{ 'FILTERED' | translate }})</span>
+      </p>
+    </div>
+
+    <!-- Filtered Phrases Table -->
+    <div class="phrases-table">
+      <div class="table-body">
+        <div *ngFor="let group of getGroupedItems()">
+          <!-- English + Translation Row -->
+          <div class="phrase-row">
+            
+            <!-- English Column with Audio -->
+            <div class="english-column" *ngIf="group.english" (click)="playAudio(group.english)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.english) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="english-text">{{ group.english.text }}</span>
+            </div>
+            <div class="english-column" *ngIf="!group.english">
+              <!-- Empty English column -->
+            </div>
+            
+            <!-- Translation Column with Audio -->
+            <div class="translated-column" *ngIf="group.translation" (click)="playAudio(group.translation)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.translation) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="translated-text">{{ group.translation.text }}</span>
+            </div>
+            <div class="translated-column" *ngIf="!group.translation && group.english" (click)="playAudio(group.english)">
+              <ion-icon 
+                [name]="isAudioPlaying(group.english) ? 'pause-circle' : 'volume-high-outline'" 
+                class="audio-icon">
+              </ion-icon>
+              <span class="translated-text">{{ group.english.text }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="getGroupedItems().length === 0 && !isLoading" class="empty-state">
+      <ion-icon name="search-outline" size="large" color="medium"></ion-icon>
+      <p>{{ 'NO_PHRASES_FOUND' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- ⏳ Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ 'LOADING_AUDIO' | translate }}</p>
+  </div>
+
+  <!-- ❌ Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+    <p>{{ error }}</p>
+    <ion-button (click)="loadAudioData()" fill="outline">
+      {{ 'TRY_AGAIN' | translate }}
+    </ion-button>
+  </div>
+</ion-content>

@@ -22,3 +22,4 @@ describe('DualaCategoriesPage', () => {
     expect(component).toBeTruthy();
   });
 });
+ 

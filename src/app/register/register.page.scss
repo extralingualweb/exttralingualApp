@@ -76,6 +76,13 @@ ion-input {
 }
 
 .register-btn {
+  --background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #5a0b68 100%);
+  --box-shadow: none; /* optional: remove Ionic shadow */
+  color: white; /* button text color */
+  font-weight: bold; /* optional */
+}
+
+.register-btn {
   --border-radius: 50px;
 }
 

@@ -1,0 +1,596 @@
+/************************************
+ * GENERAL PAGE STYLES
+ ************************************/
+.content-bg {
+  --background: linear-gradient(180deg, #fdf6ff, #fffafc);
+  font-family: 'Poppins', sans-serif;
+  padding-bottom: 70px;
+}
+
+ion-toolbar {
+  --min-height: 80px !important;
+}
+
+.header-toolbar {
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  display: block;
+  margin: auto;
+  width: 120px;
+  height: auto;
+}
+
+/************************************
+ * LANGUAGE HEADER SECTION
+ ************************************/
+.language-header {
+  text-align: center;
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #5a0b68 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 30px 15px;
+  margin: 20px 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.language-avatar {
+  background: rgba(255, 255, 255, 0.2);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.language-icon {
+  font-size: 2.4em;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.language-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin: 10px 0 5px;
+}
+
+.language-subtitle {
+  font-size: 1em;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/************************************
+ * PROGRESS STATS
+ ************************************/
+.progress-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+/************************************
+ * COURSES / UNITS SECTION
+ ************************************/
+.courses-section {
+  padding: 15px;
+}
+
+.section-title {
+  color: #9c27b0;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.3em;
+}
+
+.course-item {
+  border-radius: 18px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, #fff8fb, #fef4ff);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.course-item:hover {
+  transform: scale(1.02);
+}
+
+.course-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffe1ff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-right: 12px;
+}
+
+.progress-text {
+  color: #9c27b0;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.course-name {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.course-meta {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.solid-color-icon {
+  font-size: 28px;
+  color: #d929f8; /* Choose your favorite color */
+}
+
+
+/************************************
+ * PHRASES SECTION - FULL SCREEN MODE
+ ************************************/
+.phrases-section {
+  background: #ffffff;
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  --course-header-height: 120px;
+  --segment-height: 60px;
+}
+
+.course-header {
+  background: linear-gradient(135deg, #f75e77 0%, #d929f8 50%, #5a0b68 100%);
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-height: var(--course-header-height);
+}
+
+.back-button {
+  --color: white;
+  position: absolute;
+  left: 0;
+  top: 65%;
+  transform: translateY(-50%);
+  z-index: 1002;
+}
+
+.course-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  color: white;
+}
+
+.course-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-size: 0.9em;
+}
+
+/************************************
+ * PHRASES TABLE - IMPROVED SPACING
+ ************************************/
+.phrases-table {
+  width: 100%;
+  display: table;
+  border-collapse: separate; /* Changed from collapse for better spacing */
+  border-spacing: 0 8px; /* Adds vertical space between rows */
+  table-layout: fixed;
+  background: transparent; /* Changed from white to let spacing show */
+  padding: 0 10px; /* Add horizontal padding */
+}
+
+/* Header row */
+.table-header {
+  display: table-row;
+  font-weight: 600;
+  background-color: #f8f8f8;
+  border-bottom: 2px solid #e8e8e8;
+  position: sticky;
+  top: var(--course-header-height);
+  z-index: 999;
+}
+
+/* Table body uses table-row for consistent alignment */
+.table-body {
+  display: table-row-group;
+}
+
+.phrase-row {
+  display: table-row;
+  background: white; /* Add background to individual rows */
+  border-radius: 12px; /* Rounded corners for each row */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* Subtle shadow for separation */
+  margin: 8px 0; /* Space between rows */
+  transition: all 0.3s ease;
+}
+
+.phrase-row:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.phrase-row:last-child {
+  border-bottom: none;
+}
+
+/* Each column behaves like a cell - IMPROVED PADDING */
+.english-column,
+.translated-column {
+  display: table-cell;
+  padding: 20px 16px; /* Increased vertical padding */
+  vertical-align: middle;
+  width: 50%;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5; /* Better line spacing */
+}
+
+/* English text aligned left */
+.english-column {
+  text-align: left;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.05em; /* Slightly larger text */
+  border-right: 1px solid #f0f0f0;
+  border-radius: 12px 0 0 12px; /* Rounded left corners */
+}
+
+/* Bassa text + icon aligned left */
+.translated-column {
+  text-align: left;
+  cursor: pointer;
+  color: #9c27b0;
+  font-weight: 600;
+  font-size: 1.05em; /* Slightly larger text */
+  transition: all 0.2s ease;
+  position: relative;
+  border-radius: 0 12px 12px 0; /* Rounded right corners */
+}
+
+.translated-column:hover {
+  color: #ff4bc2;
+  background: rgba(156, 39, 176, 0.05);
+}
+
+.translated-column ion-icon {
+  margin-right: 10px; /* Increased spacing */
+  vertical-align: middle;
+  font-size: 1.4em; /* Slightly larger icon */
+  color: #9c27b0;
+  transition: color 0.2s ease;
+}
+
+.translated-column:hover ion-icon {
+  color: #ff4bc2;
+}
+
+.translated-text {
+  vertical-align: middle;
+}
+
+/************************************
+ * CATEGORY CARDS VIEW
+ ************************************/
+.categories-section {
+  padding: 15px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.category-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  background: linear-gradient(135deg, #fff8fb, #fef4ff);
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: scale(1.03);
+}
+
+.category-icon {
+  font-size: 2.4em;
+  color: #ff66ff;
+  margin-top: 15px;
+}
+
+.category-progress {
+  margin-top: 10px;
+  position: relative;
+}
+
+.progress-text {
+  position: absolute;
+  top: -22px;
+  right: 5px;
+  font-size: 0.8em;
+  color: #9c27b0;
+  font-weight: 600;
+}
+
+/************************************
+ * LOADING & ERROR STATES
+ ************************************/
+.loading-container,
+.error-container {
+  text-align: center;
+  margin-top: 25%;
+  padding: 20px;
+}
+
+.loading-container ion-spinner {
+  color: #ff66ff;
+}
+
+.error-container p {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/************************************
+ * AUDIO FOOTER
+ ************************************/
+.audio-footer {
+  animation: slideUp 0.4s ease-out;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1002;
+}
+
+.now-playing {
+  color: #fff;
+}
+
+.phrase-playing {
+  margin: 0;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+/************************************
+ * ANIMATIONS
+ ************************************/
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/************************************
+ * RESPONSIVE DESIGN - WITH IMPROVED SPACING
+ ************************************/
+@media (max-width: 767px) {
+  .language-header {
+    padding: 20px 10px;
+    margin: 15px 10px;
+  }
+  
+  .language-title {
+    font-size: 1.5em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  
+  /* === IMPROVED MOBILE SPACING === */
+  .phrases-table {
+    display: table;
+    border-spacing: 0 6px; /* Slightly less spacing on mobile */
+    padding: 0 8px;
+  }
+  
+  .table-header {
+    display: table-row;
+    top: var(--course-header-height);
+  }
+  
+  .table-body {
+    display: table-row-group;
+  }
+  
+  .phrase-row {
+    display: table-row;
+    border-bottom: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  
+  .english-column,
+  .translated-column {
+    display: table-cell;
+    width: 50%;
+    padding: 18px 12px; /* Still generous padding on mobile */
+    text-align: left;
+    border: none;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.4;
+  }
+  
+  .english-column {
+    font-weight: 500;
+    color: #333;
+    border-right: 1px solid #f0f0f0;
+    padding-bottom: 18px;
+    border-bottom: none;
+    border-radius: 10px 0 0 10px;
+  }
+  
+  .translated-column {
+    color: #9c27b0;
+    font-weight: 600;
+    display: table-cell;
+    align-items: normal;
+    justify-content: normal;
+    padding-top: 18px;
+    border-radius: 0 10px 10px 0;
+  }
+  
+  .translated-column ion-icon {
+    margin-right: 8px;
+    margin-left: 0;
+    order: 0;
+    font-size: 1.3em;
+  }
+  
+  .course-header {
+    padding: 15px 10px;
+    min-height: auto; 
+  }
+  
+  .course-title {
+    font-size: 1.2em;
+  }
+  
+  .back-button {
+    font-size: 0.9em;
+  }
+  
+  .progress-stats {
+    gap: 15px;
+  }
+  
+  .stat-number {
+    font-size: 1.3em;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-header {
+    margin: 10px 8px;
+    padding: 15px 8px;
+  }
+  
+  .language-title {
+    font-size: 1.3em;
+  }
+  
+  .language-subtitle {
+    font-size: 0.9em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .category-card {
+    margin: 0;
+  }
+  
+  .course-item {
+    margin: 8px 0;
+  }
+  
+  /* Maintain good spacing on small screens */
+  .english-column,
+  .translated-column {
+    padding: 16px 10px;
+    font-size: 1em;
+  }
+  
+  .phrases-table {
+    border-spacing: 0 5px;
+    padding: 0 6px;
+  }
+}
+
+/* Small phone adjustments */
+@media (max-width: 360px) {
+  .progress-stats {
+    gap: 10px;
+  }
+  
+  .stat-number {
+    font-size: 1.2em;
+  }
+  
+  .stat-label {
+    font-size: 0.8em;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Still maintain good spacing on tiny screens */
+  .english-column,
+  .translated-column {
+    padding: 14px 8px;
+    font-size: 0.95em;
+  }
+  
+  .phrases-table {
+    border-spacing: 0 4px;
+    padding: 0 4px;
+  }
+}
+
+/* Ensure table doesn't overflow on very small screens */
+@media (max-width: 320px) {
+  .phrases-table {
+    table-layout: auto;
+  }
+  
+  .english-column,
+  .translated-column {
+    width: auto;
+    min-width: 120px;
+    padding: 12px 6px;
+  }
+}

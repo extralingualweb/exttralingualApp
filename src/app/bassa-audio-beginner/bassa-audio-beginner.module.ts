@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { BassaAudioBeginnerPageRoutingModule } from './bassa-audio-beginner-routing.module';
 
 import { BassaAudioBeginnerPage } from './bassa-audio-beginner.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
-    BassaAudioBeginnerPageRoutingModule
+    IonicModule, 
+    BassaAudioBeginnerPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [BassaAudioBeginnerPage]
 })

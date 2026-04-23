@@ -1,665 +1,442 @@
-import { Component, OnInit, ViewChild, NgZone, ElementRef, HostListener } from '@angular/core';
-import { IonRange, LoadingController, AlertController } from '@ionic/angular';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { LanguageService, AudioItem, Category } from '../services/language.service';
+import { ProgressService } from '../services/progress.service';
 import { Howl } from 'howler';
-import { ref, onValue } from 'firebase/database';
-import { db } from '../firebase.config';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-
-export interface Track {
-  name: string;
-  path: string;
-  proxyPath: string;
-  loading?: boolean;
-  pdfUrl?: string;
-  pdfName?: string;
-  hasDocument?: boolean;
-  isDocumentOnly?: boolean;
-}
+import { ToastController } from '@ionic/angular';
+import { TranslateService } from '@ngx-translate/core';  
 
 @Component({
   selector: 'app-hausa-audio-beginner',
   templateUrl: './hausa-audio-beginner.page.html',
   styleUrls: ['./hausa-audio-beginner.page.css'],
 })
-export class HausaAudioBeginnerPage implements OnInit {
-
-  playlist: Track[] = [];
-  activeTrack: Track = null;
-  player: Howl = null;
-  isPlaying = false;
-  progress = 0;
-  isLoading: boolean = true;
+export class HausaAudioBeginnerPage implements OnInit, OnDestroy {
+  // Data
+  categories: Category[] = [];
+  audioItems: AudioItem[] = [];
+  
+  // UI State
+  isLoading = true;
   error: string = '';
-  currentPdfName: string = '';
-  showPdfViewer: boolean = false;
-  isPdfLoading: boolean = false;
-  currentPdfUrl: SafeResourceUrl = null;
-  autoScrollEnabled: boolean = true;
-  private scrollInterval: any = null;
+  selectedCategory = 'all';
+  viewMode: 'categories' | 'items' = 'categories';
+  
+  // Audio
+  currentPlayingItem: AudioItem | null = null;
+  audioPlayer: Howl | null = null;
 
-  // Pinch-to-zoom variables
-  scale: number = 1.2;
-  maxScale: number = 3.0;
-  minScale: number = 0.5;
-  isZooming: boolean = false;
-  lastTouchDistance: number = null;
-
-  @ViewChild('range', { static: false }) range: IonRange;
-  @ViewChild('pdfViewer', { static: false }) pdfViewer: ElementRef;
-  @ViewChild('pdfIframe', { static: false }) pdfIframe: ElementRef;
-  @ViewChild('pdfContainer', { static: false }) pdfContainer: ElementRef;
-
+  // Store language name for display
+  languageName: string = 'Hausa';
+  
+  // Progress tracking
+  categoryProgress: { [category: string]: number } = {};
+  languageProgress: any = null;
+  
   constructor(
-    private loadingCtrl: LoadingController,
-    private alertCtrl: AlertController,
-    private ngZone: NgZone,
-    private sanitizer: DomSanitizer
+    private languageService: LanguageService,
+    private toastController: ToastController,
+    private translate: TranslateService,
+    private progressService: ProgressService
   ) {}
-
+  
   ngOnInit() {
-    this.loadAudioAndReadingLessons();
+    this.loadAudioData();
+    this.getTranslatedLanguageName();
   }
-
-  // pinch-to-zoom event listeners
-  @HostListener('touchstart', ['$event'])
-  onTouchStart(event: TouchEvent) {
-    if (!this.showPdfViewer || !this.pdfContainer) return;
-    
-    if (event.touches.length === 2) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.isZooming = true;
-      this.lastTouchDistance = this.getTouchDistance(event.touches);
-    }
-  }
-
-  @HostListener('touchmove', ['$event'])
-  onTouchMove(event: TouchEvent) {
-    if (!this.showPdfViewer || !this.isZooming || event.touches.length !== 2) return;
-    
-    event.preventDefault();
-    event.stopPropagation();
-    
-    const currentDistance = this.getTouchDistance(event.touches);
-    
-    if (this.lastTouchDistance > 0) {
-      const scaleChange = currentDistance / this.lastTouchDistance;
-      this.scale *= scaleChange;
-      this.scale = Math.max(this.minScale, Math.min(this.maxScale, this.scale));
-      this.applyZoom();
-    }
-    
-    this.lastTouchDistance = currentDistance;
-  }
-
-  @HostListener('touchend', ['$event'])
-  @HostListener('touchcancel', ['$event'])
-  onTouchEnd(event: TouchEvent) {
-    this.isZooming = false;
-    this.lastTouchDistance = null;
-  }
-
-  // Alternative: gesture detection to the PDF container directly
-  ngAfterViewInit() {
-    this.setupGestureHandlers();
-  }
-
-  private setupGestureHandlers() {
-    const container = this.pdfContainer?.nativeElement;
-    if (container) {
-      container.addEventListener('touchstart', this.handleTouchStart.bind(this), { passive: false });
-      container.addEventListener('touchmove', this.handleTouchMove.bind(this), { passive: false });
-      container.addEventListener('touchend', this.handleTouchEnd.bind(this));
-    }
-  }
-
-  private handleTouchStart(event: TouchEvent) {
-    if (event.touches.length === 2) {
-      event.preventDefault();
-      this.isZooming = true;
-      this.lastTouchDistance = this.getTouchDistance(event.touches);
-    }
-  }
-
-  private handleTouchMove(event: TouchEvent) {
-    if (this.isZooming && event.touches.length === 2) {
-      event.preventDefault();
-      const currentDistance = this.getTouchDistance(event.touches);
-      const scaleChange = currentDistance / this.lastTouchDistance;
-      
-      this.scale *= scaleChange;
-      this.scale = Math.max(this.minScale, Math.min(this.maxScale, this.scale));
-      this.applyZoom();
-      
-      this.lastTouchDistance = currentDistance;
-    }
-  }
-
-  private handleTouchEnd(event: TouchEvent) {
-    this.isZooming = false;
-    this.lastTouchDistance = null;
-  }
-
-  private getTouchDistance(touches: TouchList): number {
-    const touch1 = touches[0];
-    const touch2 = touches[1];
-    return Math.sqrt(
-      Math.pow(touch2.clientX - touch1.clientX, 2) + 
-      Math.pow(touch2.clientY - touch1.clientY, 2)
-    );
-  }
-
-private applyZoom() {
-  const container = this.pdfContainer?.nativeElement;
-  const iframe = this.pdfIframe?.nativeElement;
   
-  if (container && iframe) {
-    // Apply transform to the container
-    container.style.transform = `scale(${this.scale})`;
-    container.style.transformOrigin = 'center center';
-    
-    // Also adjust the iframe dimensions to match the zoom level
-    iframe.style.width = `${100 / this.scale}%`;
-    iframe.style.height = `${100 / this.scale}%`;
-    iframe.style.transform = `scale(${this.scale})`;
-    iframe.style.transformOrigin = 'center center';
-  }
-}
-
-// Also update the resetZoom method to reset iframe dimensions
-resetZoom() {
-  this.scale = 1.2;
-  this.applyZoom();
-  
-  // Reset iframe dimensions
-  const iframe = this.pdfIframe?.nativeElement;
-  if (iframe) {
-    iframe.style.width = '100%';
-    iframe.style.height = '100%';
-    iframe.style.transform = 'none';
-  }
-}
-
-  // Zoom controls
-  zoomIn() {
-    this.scale = Math.min(this.maxScale, this.scale + 0.2);
-    this.applyZoom();
-  }
-
-  zoomOut() {
-    this.scale = Math.max(this.minScale, this.scale - 0.2);
-    this.applyZoom();
-  }
-
-
-  async loadAudioAndReadingLessons() {
-    this.isLoading = true;
-    this.error = '';
-
-    let loading: HTMLIonLoadingElement = null;
-    const loaderTimer = setTimeout(async () => {
-      loading = await this.loadingCtrl.create({
-        message: 'Loading lessons...',
-        spinner: 'crescent',
-      });
-      await loading.present();
-    }, 500);
-
-    try {
-      const audioRef = ref(db, 'Hausa/Beginner Lessons/Audio Lessons');
-      const readingRef = ref(db, 'Hausa/Beginner Lessons/Reading Lessons');
-
-      console.log('Loading audio and reading lessons...');
-
-      onValue(
-        audioRef,
-        (audioSnapshot) => {
-          onValue(
-            readingRef,
-            (readingSnapshot) => {
-              clearTimeout(loaderTimer);
-              if (loading) loading.dismiss();
-
-              this.ngZone.run(() => {
-                this.processLessonsData(audioSnapshot, readingSnapshot);
-              });
-            },
-            (error) => {
-              this.handleDataError(error, loaderTimer, loading);
-            }
-          );
-        },
-        (error) => {
-          this.handleDataError(error, loaderTimer, loading);
-        }
-      );
-    } catch (error) {
-      this.handleDataError(error, loaderTimer, loading);
-    }
-  }
-
-  private processLessonsData(audioSnapshot: any, readingSnapshot: any) {
-    const combinedPlaylist: Track[] = [];
-    
-    if (readingSnapshot.exists()) {
-      const readingData = readingSnapshot.val();
-      localStorage.setItem('readingData', JSON.stringify(readingData));
-      console.log('Reading data:', readingData);
-
-      Object.keys(readingData).forEach((key) => {
-        const documentUrl = this.getDocumentViewUrl(readingData[key]);
-        combinedPlaylist.push({
-          name: key,
-          path: null,
-          proxyPath: null,
-          pdfUrl: documentUrl,
-          pdfName: key,
-          hasDocument: true,
-          isDocumentOnly: true,
-          loading: false
-        });
-      });
-    }
-
-    if (audioSnapshot.exists()) {
-      const audioData = audioSnapshot.val();
-      console.log('Audio data:', audioData);
-
-      Object.keys(audioData).forEach((key) => {
-        const directUrl = this.convertToEmbedUrl(audioData[key]);
-        const proxyUrl = this.getProxyUrl(directUrl);
-        
-        let pdfKey = null;
-        let documentUrl = null;
-        
-        if (readingSnapshot.exists()) {
-          const readingData = readingSnapshot.val();
-          pdfKey = this.findMatchingPdfKey(key, readingData);
-          documentUrl = pdfKey ? this.getDocumentViewUrl(readingData[pdfKey]) : null;
-        }
-        
-        const existingDocIndex = combinedPlaylist.findIndex(item => 
-          item.isDocumentOnly && this.normalizeName(item.name) === this.normalizeName(pdfKey || key)
-        );
-
-        if (existingDocIndex !== -1) {
-          combinedPlaylist[existingDocIndex] = {
-            name: pdfKey || key,
-            path: directUrl,
-            proxyPath: proxyUrl,
-            pdfUrl: documentUrl,
-            pdfName: pdfKey || key,
-            hasDocument: !!pdfKey,
-            isDocumentOnly: false,
-            loading: false
-          };
-        } else {
-          combinedPlaylist.push({
-            name: pdfKey || key,
-            path: directUrl,
-            proxyPath: proxyUrl,
-            pdfUrl: documentUrl,
-            pdfName: pdfKey || key,
-            hasDocument: !!pdfKey,
-            isDocumentOnly: false,
-            loading: false
-          });
-        }
-      });
-    }
-
-    this.playlist = combinedPlaylist.sort((a, b) => this.extractNumber(a.name) - this.extractNumber(b.name));
-    
-    console.log('Final combined playlist:', this.playlist);
-    
-    if (this.playlist.length === 0) {
-      console.log('No lessons found');
-      this.error = 'No lessons available.';
-    }
-    
-    this.isLoading = false;
-  }
-
-  // Reset zoom when opening new document
-  async loadDocument(documentUrl: string, documentName: string) {
-    this.isPdfLoading = true;
-    this.currentPdfName = documentName;
-    this.showPdfViewer = true;
-    
-    // Reset zoom when loading new document
-    this.scale = 1.2;
-    
-    console.log('Loading document URL:', documentUrl);
-    
-    this.currentPdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
-    
-    setTimeout(() => {
-      this.isPdfLoading = false;
-      // Re-apply zoom after document loads
-      setTimeout(() => this.applyZoom(), 100);
-    }, 3000);
-  }
-
-  // Your existing methods continue...
-  private normalizeName(name: string): string {
-    return name.toLowerCase().replace(/[^a-z0-9]/g, '');
-  }
-
-  private getDocumentViewUrl(url: string): string {
-    const match = url.match(/\/d\/([^\/]+)/);
-    if (match && match[1]) {
-      const fileId = match[1];
-      return `https://drive.google.com/file/d/${fileId}/preview`;
-    }
-    return url;
-  }
-
-  private findMatchingPdfKey(audioKey: string, readingData: any): string {
-    const audioNumber = this.extractNumber(audioKey);
-    
-    for (const key of Object.keys(readingData)) {
-      const pdfNumber = this.extractNumber(key);
-      if (pdfNumber === audioNumber) {
-        return key;
-      }
-    }
-    
-    const normalizedAudioKey = this.normalizeName(audioKey);
-    for (const key of Object.keys(readingData)) {
-      const normalizedPdfKey = this.normalizeName(key);
-      if (normalizedAudioKey.includes(normalizedPdfKey) || normalizedPdfKey.includes(normalizedAudioKey)) {
-        return key;
-      }
-    }
-    
-    return null;
-  }
-
-  private handleDataError(error: any, loaderTimer: any, loading: HTMLIonLoadingElement) {
-    clearTimeout(loaderTimer);
-    if (loading) loading.dismiss();
-    this.ngZone.run(() => {
-      console.error('Firebase error:', error);
-      this.error = 'Failed to load lessons.';
-      this.isLoading = false;
-    });
-  }
-
-  private convertToEmbedUrl(url: string): string {
-    const match = url.match(/\/d\/([^\/]+)/);
-    if (match && match[1]) {
-      const fileId = match[1];
-      return `https://drive.google.com/uc?export=download&id=${fileId}`;
-    }
-    return url;
-  }
-
-  private getProxyUrl(originalUrl: string): string {
-    return `https://corsproxy.io/?${encodeURIComponent(originalUrl)}`;
-  }
-
-  private extractNumber(name: string): number {
-    const match = name.match(/\d+/);
-    return match ? parseInt(match[0]) : 0;
-  }
-
   ngOnDestroy() {
     this.stopAudio();
-    this.stopAutoScroll();
   }
 
-  stopAudio() {
-    if (this.player) {
-      this.player.stop();
-      this.player.unload();
-      this.player = null;
+  // Get translated language name
+  getTranslatedLanguageName() {
+    const languageMap: { [key: string]: string } = {
+      'Duala': 'DUALA',
+      'Bassa': 'BASSA',
+      'French': 'FRENCH',
+      'Portuguese': 'PORTUGUESE',
+      'Hausa': 'HAUSA',
+      'IsiZulu': 'ISIZULU',
+      'Lingala': 'LINGALA',
+      'Setswana': 'SETSWANA',
+      'Swahili': 'SWAHILI',
+      'Wolof': 'WOLOF',
+      'Yoruba': 'YORUBA',
+      'Twi': 'TWI'
+    };
+
+    if (languageMap[this.languageName]) {
+      this.languageName = this.translate.instant(languageMap[this.languageName]);
     }
-    this.isPlaying = false;
-    this.activeTrack = null;
-    this.stopAutoScroll();
   }
-
-  async start(track: Track) {
-    if (track.isDocumentOnly) {
-      this.loadDocument(track.pdfUrl, track.pdfName);
-      return;
-    }
-
-    track.loading = true;
+  
+  // Load audio data
+  loadAudioData() {
+    this.isLoading = true;
+    this.error = '';
     
-    this.playlist.forEach(t => {
-      if (t !== track && t.loading) {
-        t.loading = false;
+    this.languageService.getAudioData('Hausa').subscribe({
+      next: async (data) => {
+        this.categories = data.categories;
+        this.audioItems = data.audioItems;
+        this.isLoading = false;
+        
+        // Load progress data after audio data is loaded
+        await this.loadProgressData();
+        
+        // Check if no data was found
+        if (this.audioItems.length === 0) {
+          this.error = this.translate.instant('NO_AUDIO_DATA_FOUND');
+        }
+      },
+      error: (err) => {
+        this.error = this.translate.instant('FAILED_LOAD_AUDIO_DATA');
+        this.isLoading = false;
+        console.error('Error loading audio data:', err);
       }
     });
+  }
 
-    this.stopAudio();
-    console.log('Starting track:', track.name);
-
-    if (track.pdfUrl) {
-      this.loadDocument(track.pdfUrl, track.pdfName);
-    } else {
-      this.currentPdfUrl = null;
-      this.currentPdfName = 'No document available for this lesson';
-      this.showPdfViewer = false;
+  // Load progress data
+  async loadProgressData() {
+    try {
+      this.languageProgress = await this.progressService.getLanguageProgress('Hausa');
+      
+      // Load completion percentages for each category
+      if (this.categories.length > 0) {
+        for (const category of this.categories) {
+          if (category.name !== 'all') {
+            const totalItems = this.audioItems.filter(item => 
+              item.category === category.name
+            ).length;
+            
+            this.categoryProgress[category.name] = 
+              await this.progressService.getCategoryCompletion('Hausa', category.name, totalItems);
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error loading progress:', error);
     }
+  }
+  
+  // Filter by category - SHOW ONLY RELEVANT ITEMS
+  selectCategory(category: Category) {
+    this.selectedCategory = category.name;
+    this.viewMode = 'items';
+  }
+  
+  // Back to categories
+  backToCategories() {
+    this.viewMode = 'categories';
+    this.stopAudio();
+  }
+  
+  // Audio Functions
+  async playAudio(item: AudioItem) {
+    const startTime = Date.now();
+    
+    // If clicking the same item that's currently playing, stop it
+    if (this.isAudioPlaying(item)) {
+      this.stopAudio();
+      return;
+    }
+    
+    // Stop any currently playing audio
+    this.stopAudio();
+    
+    // Check if audio URL exists
+    if (!item.audioUrl) {
+      console.warn('No audio available for:', item.text);
+      await this.showAudioNotAvailableToast(item.text);
+      return;
+    }
+    
+    this.currentPlayingItem = item;
+    
+    // Convert to direct download URL and create proxy URL
+    const directUrl = this.languageService.convertToDirectUrl(item.audioUrl);
+    const proxyUrl = this.languageService.getProxyUrl(directUrl);
+    
+    console.log('Trying audio via proxy:', item.text, 'URL:', proxyUrl);
+    
+    this.tryPlayWithProxy(item, proxyUrl, directUrl, startTime);
+  }
 
-    this.player = new Howl({
-      src: [track.proxyPath],
+  // Toast for missing audio
+  async showAudioNotAvailableToast(text: string) {
+    const toast = await this.toastController.create({
+      message: this.translate.instant('AUDIO_NOT_AVAILABLE', { text }),
+      duration: 3000,
+      position: 'bottom',
+      color: 'warning',
+      buttons: [{ text: this.translate.instant('OK'), role: 'cancel' }]
+    });
+    await toast.present();
+  }
+
+  // Play audio with proxy
+  private tryPlayWithProxy(item: AudioItem, proxyUrl: string, directUrl: string, startTime: number) {
+    this.audioPlayer = new Howl({
+      src: [proxyUrl],
       html5: true,
       preload: true,
       format: ['m4a', 'mp3', 'aac', 'wav'],
       onplay: () => {
-        console.log('✅ Audio started playing:', track.name);
-        this.isPlaying = true;
-        this.activeTrack = track;
-        track.loading = false;
-        this.updateProgress();
-        
-        if (this.showPdfViewer && this.autoScrollEnabled) {
-          setTimeout(() => {
-            this.startAutoScroll();
-          }, 1000);
-        }
+        console.log('✅ Audio started via proxy:', item.text);
       },
       onload: () => {
-        console.log('✅ Audio loaded successfully');
-      },
-      onpause: () => {
-        this.isPlaying = false;
-        this.stopAutoScroll();
+        console.log('✅ Audio loaded successfully via proxy');
       },
       onend: () => {
-        this.isPlaying = false;
-        track.loading = false;
-        this.stopAutoScroll();
-        this.next();
+        console.log('Finished:', item.text);
+        
+        // Track completion
+        this.trackAudioCompletion(item, startTime);
+        
+        this.currentPlayingItem = null;
+        this.audioPlayer = null;
       },
       onloaderror: (id, error) => {
-        console.error('❌ Proxy load error:', error);
-        track.loading = false;
-        this.handleAudioError(track);
+        console.error('❌ Proxy load error:', item.text, error);
+        this.handleAudioError(item, directUrl, startTime);
       },
       onplayerror: (id, error) => {
-        console.error('❌ Proxy play error:', error);
-        track.loading = false;
-        this.handleAudioError(track);
-      },
-    });
-
-    this.player.play();
-  }
-
-  openDocument(track: Track) {
-    if (track.pdfUrl) {
-      this.loadDocument(track.pdfUrl, track.pdfName);
-    }
-  }
-
-  startAutoScroll() {
-    this.stopAutoScroll();
-
-    if (!this.player || !this.isPlaying || !this.autoScrollEnabled) return;
-
-    this.scrollInterval = setInterval(() => {
-      if (this.player && this.isPlaying) {
-        const iframe = this.pdfIframe?.nativeElement as HTMLIFrameElement;
-        if (iframe && iframe.contentWindow) {
-          try {
-            iframe.contentWindow.scrollBy(0, 2);
-          } catch (e) {
-            const container = this.pdfViewer?.nativeElement;
-            if (container) {
-              container.scrollTop += 2;
-            }
-          }
-        } else {
-          const container = this.pdfViewer?.nativeElement;
-          if (container) {
-            container.scrollTop += 2;
-          }
-        }
-      } else {
-        this.stopAutoScroll();
+        console.error('❌ Proxy play error:', item.text, error);
+        this.handleAudioError(item, directUrl, startTime);
       }
-    }, 100);
+    });
+    
+    this.audioPlayer.play();
   }
 
-  stopAutoScroll() {
-    if (this.scrollInterval) {
-      clearInterval(this.scrollInterval);
-      this.scrollInterval = null;
+  // Track audio completion
+  private async trackAudioCompletion(item: AudioItem, startTime: number) {
+    try {
+      const timeSpent = Math.floor((Date.now() - startTime) / 1000); // in seconds
+      
+      await this.progressService.markLessonCompleted(
+        'Hausa',
+        item.category || 'General',
+        'audio-beginner',
+        item.id,
+        'audio',
+        timeSpent
+      );
+      
+      // Update local progress display
+      await this.loadProgressData();
+      
+      console.log(`✅ Tracked audio completion: ${item.text}`);
+    } catch (error) {
+      console.error('Error tracking audio completion:', error);
     }
   }
 
-  toggleAutoScroll() {
-    this.autoScrollEnabled = !this.autoScrollEnabled;
-    if (this.autoScrollEnabled && this.isPlaying && this.showPdfViewer) {
-      this.startAutoScroll();
-    } else {
-      this.stopAutoScroll();
-    }
-  }
-
-  async handleAudioError(track: Track) {
+  // Fallback to direct URL
+  private handleAudioError(item: AudioItem, directUrl: string, startTime: number) {
     this.stopAudio();
-    track.loading = true;
     
-    console.log('Trying fallback to direct URL for:', track.name);
+    console.log('Trying fallback to direct URL for:', item.text);
     
-    this.player = new Howl({
-      src: [track.path],
+    this.audioPlayer = new Howl({
+      src: [directUrl],
       html5: true,
       format: ['m4a', 'mp3', 'aac', 'wav'],
       onplay: () => {
         console.log('✅ Audio started via direct URL (fallback)');
-        this.isPlaying = true;
-        this.activeTrack = track;
-        track.loading = false;
-        this.updateProgress();
+      },
+      onend: () => {
+        console.log('Finished:', item.text);
+        
+        // Track completion even for fallback
+        this.trackAudioCompletion(item, startTime);
+        
+        this.currentPlayingItem = null;
+        this.audioPlayer = null;
       },
       onloaderror: (id, error) => {
         console.error('❌ Direct URL also failed:', error);
-        track.loading = false;
-        this.showFinalError(track.name);
+        this.currentPlayingItem = null;
+        this.audioPlayer = null;
+        this.showFinalError(item.text);
       },
       onplayerror: (id, error) => {
         console.error('❌ Direct URL play error:', error);
-        track.loading = false;
-        this.showFinalError(track.name);
-      },
+        this.currentPlayingItem = null;
+        this.audioPlayer = null;
+        this.showFinalError(item.text);
+      }
     });
 
-    this.player.play();
+    this.audioPlayer.play();
+  }
+
+  // Audio state management
+  stopAudio() {
+    if (this.audioPlayer) {
+      this.audioPlayer.stop();
+      this.audioPlayer.unload();
+      this.audioPlayer = null;
+    }
+    this.currentPlayingItem = null;
+  }
+
+  isAudioPlaying(item: AudioItem): boolean {
+    return this.currentPlayingItem === item && this.audioPlayer?.playing();
   }
 
   async showFinalError(trackName: string) {
-    const alert = await this.alertCtrl.create({
-      header: 'Audio Playback Failed',
-      message: `Cannot play "${trackName}". Please check your internet connection and try again.`,
-      buttons: ['OK'],
+    const toast = await this.toastController.create({
+      message: this.translate.instant('CANNOT_PLAY_AUDIO', { trackName }),
+      duration: 4000,
+      position: 'bottom',
+      color: 'danger',
+      buttons: [{ text: this.translate.instant('OK'), role: 'cancel' }]
     });
-    await alert.present();
+    await toast.present();
   }
 
-  togglePlayer(pause: boolean) {
-    if (!this.player) return;
-    this.isPlaying = !pause;
-    if (pause) {
-      this.player.pause();
-      this.stopAutoScroll();
-    } else {
-      this.player.play();
-      if (this.showPdfViewer && this.autoScrollEnabled) {
-        setTimeout(() => {
-          this.startAutoScroll();
-        }, 500);
-      }
-    }
-  }
-
-  next() {
-    if (!this.activeTrack || this.playlist.length === 0) return;
-    const index = this.playlist.indexOf(this.activeTrack);
-    const nextTrack = this.playlist[(index + 1) % this.playlist.length];
-    this.start(nextTrack);
-  }
-
-  prev() {
-    if (!this.activeTrack || this.playlist.length === 0) return;
-    const index = this.playlist.indexOf(this.activeTrack);
-    const prevTrack = index > 0 ? this.playlist[index - 1] : this.playlist[this.playlist.length - 1];
-    this.start(prevTrack);
-  }
-
-  seek() {
-    if (!this.player) return;
-    const newValue = +this.range.value;
-    const duration = this.player.duration();
-    this.player.seek(duration * (newValue / 100));
-  }
-
-  updateProgress() {
-    if (!this.player || !this.isPlaying) return;
-    const seek = this.player.seek();
-    this.progress = (seek / this.player.duration()) * 100 || 0;
-    setTimeout(() => this.updateProgress(), 1000);
-  }
-
-  retryLoading() {
-    this.loadAudioAndReadingLessons();
-  }
-
-  closePdfViewer() {
-    this.showPdfViewer = false;
-    this.currentPdfUrl = null;
-    this.stopAutoScroll();
-    // Reset zoom when closing
-    this.scale = 1.0;
-  }
-
-  downloadDocument() {
-    if (this.activeTrack) {
-      const readingData = JSON.parse(localStorage.getItem('readingData') || '{}');
-      const pdfKey = this.findMatchingPdfKey(this.activeTrack.name, readingData);
+  // Get items grouped by pairs (English + Translation) - SIMPLIFIED 
+  getGroupedItems(): any[] {
+    const groups = [];
+    const processedIds = new Set<string>();
+    
+    // Get the items to display based on selected category
+    let itemsToDisplay = this.audioItems;
+    
+    if (this.selectedCategory !== 'all') {
+      // For specific categories, we need to include English items and their translations
+      const categoryEnglishItems = this.audioItems.filter(item => 
+        item.category === this.selectedCategory && item.type === 'english'
+      );
       
-      if (pdfKey && readingData[pdfKey]) {
-        const originalUrl = readingData[pdfKey];
-        const match = originalUrl.match(/\/d\/([^\/]+)/);
+      const relatedIds = new Set<string>();
+      
+      // Add English items and their translations
+      categoryEnglishItems.forEach(englishItem => {
+        relatedIds.add(englishItem.id);
+        const translationId = (parseInt(englishItem.id) + 1).toString();
+        const translation = this.audioItems.find(item => item.id === translationId);
+        if (translation) relatedIds.add(translationId);
+      });
+      
+      // Add translation items and their English
+      const categoryTranslationItems = this.audioItems.filter(item => 
+        item.category === this.selectedCategory && item.type === 'translation'
+      );
+      
+      categoryTranslationItems.forEach(translationItem => {
+        relatedIds.add(translationItem.id);
+        const englishId = (parseInt(translationItem.id) - 1).toString();
+        const english = this.audioItems.find(item => item.id === englishId);
+        if (english) relatedIds.add(englishId);
+      });
+      
+      itemsToDisplay = this.audioItems.filter(item => relatedIds.has(item.id));
+    }
+    
+    // Sort items by ID to ensure proper ordering
+    const sortedItems = [...itemsToDisplay].sort((a, b) => parseInt(a.id) - parseInt(b.id));
+    
+    // Simple pairing: English (odd) + Translation (even)
+    for (let i = 0; i < sortedItems.length; i++) {
+      const item = sortedItems[i];
+      
+      if (processedIds.has(item.id)) continue;
+      
+      if (item.type === 'english') {
+        // Look for the next item which should be the translation
+        const translation = sortedItems.find(t => 
+          parseInt(t.id) === parseInt(item.id) + 1 && 
+          t.type === 'translation' && 
+          !processedIds.has(t.id)
+        );
         
-        if (match && match[1]) {
-          const fileId = match[1];
-          const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
-          
-          const downloadLink = document.createElement('a');
-          downloadLink.href = downloadUrl;
-          downloadLink.download = this.currentPdfName;
-          downloadLink.target = '_blank';
-          document.body.appendChild(downloadLink);
-          downloadLink.click();
-          document.body.removeChild(downloadLink);
-        }
+        groups.push({
+          english: item,
+          translation: translation || null
+        });
+        
+        processedIds.add(item.id);
+        if (translation) processedIds.add(translation.id);
+      } else if (item.type === 'translation' && !processedIds.has(item.id)) {
+        // Orphaned translation
+        groups.push({
+          english: null,
+          translation: item
+        });
+        processedIds.add(item.id);
       }
     }
+    
+    // Sort groups by English ID or Translation ID
+    groups.sort((a, b) => {
+      const aId = a.english ? parseInt(a.english.id) : a.translation ? parseInt(a.translation.id) : 0;
+      const bId = b.english ? parseInt(b.english.id) : b.translation ? parseInt(b.translation.id) : 0;
+      return aId - bId;
+    });
+    
+    return groups;
+  }
+
+  // Get total items count
+  get totalItems(): number {
+    return this.audioItems.length;
+  }
+
+  // Clean category name for display
+  getDisplayCategoryName(categoryName: string): string {
+    if (categoryName === 'all') {
+      return this.translate.instant('ALL_ITEMS');
+    }
+    
+    // Map category names to translation keys
+    const categoryTranslations: { [key: string]: string } = {
+      'greetings': 'GREETINGS',
+      'numbers': 'NUMBERS',
+      'food': 'FOOD',
+      'family': 'FAMILY',
+      'travel': 'TRAVEL',
+      'shopping': 'SHOPPING',
+      'time': 'TIME',
+      'weather': 'WEATHER',
+      'work': 'WORK',
+      'health': 'HEALTH',
+      'translations': 'TRANSLATIONS',
+      'grammar': 'GRAMMAR',
+      'questions': 'QUESTIONS',
+      'vocabulary': 'VOCABULARY',
+      'responses': 'RESPONSES',
+      'general': 'GENERAL',
+      'expressions': 'EXPRESSIONS',
+      'requests': 'REQUESTS',
+      'introduction': 'INTRODUCTION',
+      'apologies': 'APOLOGIES'
+    };
+    
+    // Convert category name to lowercase for matching
+    const normalizedCategory = categoryName.toLowerCase();
+    
+    return categoryTranslations[normalizedCategory] 
+      ? this.translate.instant(categoryTranslations[normalizedCategory])
+      : categoryName; // Fallback to original name
+  }
+
+  // Get singular/plural text
+  getPluralText(count: number, singularKey: string, pluralKey: string): string {
+    return count === 1 
+      ? this.translate.instant(singularKey) 
+      : this.translate.instant(pluralKey);
+  }
+
+  // Get progress percentage for a category
+  getCategoryProgress(categoryName: string): number {
+    return this.categoryProgress[categoryName] || 0;
+  }
+
+  // Check if category has progress
+  hasProgress(categoryName: string): boolean {
+    return this.categoryProgress[categoryName] > 0;
   }
 }

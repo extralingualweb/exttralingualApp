@@ -148,3 +148,34 @@ ion-input {
   color: #ff66ff;
 }
 
+.login-btn {
+  --background: linear-gradient(135deg, #920F6C 0%, #920F6C 50%, #920F6C 100%);
+  --box-shadow: none; /* optional: remove Ionic shadow */
+  color: white; /* button text color */
+  font-weight: bold; /* optional */
+}
+
+.forgot-password-link {
+  text-align: center;
+  margin: 15px 0 25px 0;
+  
+  .forgot-link {
+    color: #ff66ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      color: #d929f8;
+      text-decoration: underline;
+    }
+    
+    &:active {
+      color: #5a0b68;
+    }
+  }
+}
+
+

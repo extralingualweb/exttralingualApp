@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { SwaCategoriesPageRoutingModule } from './swa-categories-routing.module';
 
 import { SwaCategoriesPage } from './swa-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    SwaCategoriesPageRoutingModule
+    SwaCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [SwaCategoriesPage]
 })
-export class SwaCategoriesPageModule {}
+export class SwaCategoriesPageModule {} 

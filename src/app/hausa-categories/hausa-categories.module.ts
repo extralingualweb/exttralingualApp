@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { HausaCategoriesPageRoutingModule } from './hausa-categories-routing.module';
 
 import { HausaCategoriesPage } from './hausa-categories.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HausaCategoriesPageRoutingModule
+    HausaCategoriesPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [HausaCategoriesPage]
 })
-export class HausaCategoriesPageModule {}
+export class HausaCategoriesPageModule {} 

@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { FrenchAudioListPageRoutingModule } from './french-audio-list-routing.module';
 
 import { FrenchAudioListPage } from './french-audio-list.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    FrenchAudioListPageRoutingModule
+    FrenchAudioListPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [FrenchAudioListPage]
 })

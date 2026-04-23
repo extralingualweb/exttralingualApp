@@ -7,14 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { PortugueseAudioListPageRoutingModule } from './portuguese-audio-list-routing.module';
 
 import { PortugueseAudioListPage } from './portuguese-audio-list.page';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    PortugueseAudioListPageRoutingModule
+    PortugueseAudioListPageRoutingModule,
+    TranslateModule.forChild()
   ],
   declarations: [PortugueseAudioListPage]
 })
-export class PortugueseAudioListPageModule {}
+export class PortugueseAudioListPageModule {} 
